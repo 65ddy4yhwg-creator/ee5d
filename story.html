@@ -1,43 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.55}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.58}
 .card{background:#0d1424;border:1px solid #24324a;border-radius:12px;padding:16px 18px;max-width:960px;margin:0 auto}
 .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .ttl{font-size:18px;font-weight:700;color:#fff}.sub{font-size:13px;color:#94a3b8;margin-top:2px}
-.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
-.btn:hover{border-color:#38bdf8;color:#fff}
-.ch{border:1px solid #1e293b;border-radius:10px;margin-bottom:10px;background:#0a101d;overflow:hidden}
+.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:#38bdf8;color:#fff}.ch{border:1px solid #1e293b;border-radius:10px;margin-bottom:10px;background:#0a101d;overflow:hidden}
 .ch-btn{width:100%;background:none;border:0;color:#f8fafc;padding:12px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.ch-btn:hover{background:#111b30}
-.ch-left{display:flex;flex-direction:column;gap:3px}
-.ch-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-btn:hover{background:#111b30}.ch-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{background:#0c223d;color:#7dd3fc;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:11.5px;font-weight:600}
-.ch-t{font-size:15.5px;font-weight:700;color:#fff}
-.ch-s{font-size:13px;color:#94a3b8}
-.chev{font-size:14px;color:#38bdf8;font-weight:700;flex:none}
-.ch-body{display:none;padding:0 16px 14px;border-top:1px solid #1e293b;color:#e2e8f0}
-.ch.open .ch-body{display:block}
-.ch-body p{margin:11px 0 0}
-</style></head><body><div class="card">
-<div class="hdr"><div><div class="ttl">The EE5D Story — Chapter by Chapter</div><div class="sub">From a napkin question to v18 on Zenodo and Path 2 in the lab</div></div>
-<button class="btn" id="togAll">Expand All Chapters</button></div>
-<div id="list"></div></div>
+.ch-t{font-size:15.5px;font-weight:700;color:#fff}.ch-s{font-size:13px;color:#94a3b8;margin-top:3px}.chev{font-size:14px;color:#38bdf8;font-weight:700;flex:none}
+.ch-body{display:none;padding:4px 16px 16px;border-top:1px solid #1e293b;color:#e2e8f0}.ch.open .ch-body{display:block}
+.ch-body p{margin:11px 0 0;white-space:pre-line}.gfx{margin:14px 0 4px;background:#070b14;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
+.gfx svg,.gfx img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}.cap{font-size:12px;color:#94a3b8;margin-top:6px}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+</style></head><body><div class="card"><div class="hdr"><div><div class="ttl">The Story of EE5D</div><div class="sub">Click any chapter to read — edited directly via story.md on GitHub</div></div><button class="btn" id="togAll">Expand All Chapters</button></div><div id="list"></div></div>
 <script>
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch("./story_data.json",{cache:"no-store"}).then(r=>r.json()).then(chs=>{
-  const list=document.getElementById("list");
-  list.innerHTML=chs.map((c,i)=>`<div class="ch ${i===0?"open":""}" id="ch-${c.num}">
-    <button class="ch-btn" data-id="${c.num}"><div class="ch-left"><div class="ch-top"><span class="tag">${esc(c.tag)}</span><span class="ch-t">${esc(c.title)}</span></div><div class="ch-s">${esc(c.summary)}</div></div><span class="chev">${i===0?"▾":"▸"}</span></button>
-    <div class="ch-body">${c.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`).join("");
-  list.querySelectorAll(".ch-btn").forEach(b=>b.onclick=()=>{
-    const box=document.getElementById("ch-"+b.dataset.id),op=box.classList.toggle("open");
-    b.querySelector(".chev").textContent=op?"▾":"▸";
+const IB="./",esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SVGS={
+ ch1_clock:`<svg viewBox="0 0 680 112"><rect x="8" y="8" width="315" height="96" rx="8" fill="#131c31" stroke="#334155"/><text x="165" y="31" fill="#fca5a5" font-size="13" font-weight="700" text-anchor="middle">Standard 95% Invisible Sector</text><rect x="26" y="44" width="188" height="20" rx="4" fill="#ef4444" opacity=".8"/><rect x="218" y="44" width="74" height="20" rx="4" fill="#f59e0b" opacity=".85"/><rect x="296" y="44" width="14" height="20" rx="4" fill="#38bdf8"/><text x="165" y="86" fill="#94a3b8" font-size="11.5" text-anchor="middle">68% Dark Energy · 27% Dark Matter · 5% Normal</text><rect x="357" y="8" width="315" height="96" rx="8" fill="#0c223d" stroke="#0284c7"/><text x="514" y="31" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">EE5D Question: 4D Slice in 5D</text><text x="514" y="59" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Zero Dark Energy (Ω_5D = 0)</text><text x="514" y="85" fill="#bae6fd" font-size="11.5" text-anchor="middle">Misreading our own 4D cosmic clock?</text></svg>`,
+ ch2_bert:`<svg viewBox="0 0 680 108"><rect x="8" y="8" width="664" height="92" rx="8" fill="#0b1326" stroke="#1e293b"/><path d="M40 72 Q340 24 640 72" fill="none" stroke="#38bdf8" stroke-width="3"/><circle cx="340" cy="48" r="5" fill="#fff"/><text x="340" y="29" fill="#7dd3fc" font-size="12.5" font-weight="700" text-anchor="middle">5D Spacetime Bulk (Version 1 with Bert)</text><text x="340" y="88" fill="#e2e8f0" font-size="12" text-anchor="middle">Global 4D Brane · Exponential Clock Mapping · Constant Local Light Speed</text></svg>`,
+ ch3_lab:`<svg viewBox="0 0 680 100"><rect x="14" y="12" width="190" height="76" rx="8" fill="#131c31" stroke="#334155"/><text x="109" y="42" fill="#7dd3fc" font-size="12.5" font-weight="700" text-anchor="middle">Public Catalogs</text><text x="109" y="63" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Pantheon+ · CC · DESI</text><path d="M210 50 L240 50" stroke="#38bdf8" stroke-width="2.5"/><rect x="245" y="12" width="190" height="76" rx="8" fill="#0c223d" stroke="#0284c7"/><text x="340" y="42" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">AIbert Math + Python</text><text x="340" y="63" fill="#bae6fd" font-size="11.5" text-anchor="middle">Covariance &amp; Tensors</text><path d="M441 50 L471 50" stroke="#38bdf8" stroke-width="2.5"/><rect x="476" y="12" width="190" height="76" rx="8" fill="#0f291e" stroke="#22c55e"/><text x="571" y="42" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">Versions 2 → 5</text><text x="571" y="63" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Tighter Geometric Rules</text></svg>`,
+ ch4_fired:`<svg viewBox="0 0 680 100"><rect x="14" y="12" width="400" height="76" rx="8" fill="#2a1215" stroke="#ef4444"/><text x="32" y="37" fill="#fca5a5" font-size="13" font-weight="700">Version 6 Mathematical Audit — Fired</text><text x="32" y="61" fill="#fecaca" font-size="12">✕ Un-derived gravity   ✕ Local GR leak   ✕ External H₀ prior</text><path d="M420 50 L452 50" stroke="#38bdf8" stroke-width="2.5"/><rect x="458" y="12" width="208" height="76" rx="8" fill="#0c223d" stroke="#38bdf8"/><text x="562" y="39" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">Strict Guardrails</text><text x="562" y="61" fill="#bae6fd" font-size="11.5" text-anchor="middle">No hidden knobs or priors</text></svg>`,
+ ch5_v8:`<svg viewBox="0 0 680 100"><rect x="14" y="12" width="205" height="76" rx="8" fill="#0f291e" stroke="#22c55e"/><text x="116" y="39" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">Pure 4D GR Locally</text><text x="116" y="60" fill="#cbd5e1" font-size="11.5" text-anchor="middle">5D Horizon Softening</text><rect x="237" y="12" width="206" height="76" rx="8" fill="#131c31" stroke="#334155"/><text x="340" y="39" fill="#7dd3fc" font-size="12.5" font-weight="700" text-anchor="middle">Raw Geometric Anchors</text><text x="340" y="60" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Pantheon+ · DESI · CC</text><rect x="461" y="12" width="205" height="76" rx="8" fill="#0c223d" stroke="#0284c7"/><text x="563" y="39" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">Version 8 Milestone</text><text x="563" y="60" fill="#bae6fd" font-size="11.5" text-anchor="middle">H₀=69.65 · Δχ²=−3.2</text></svg>`,
+ ch6_bullet:`<svg viewBox="0 0 680 112"><rect x="8" y="8" width="664" height="96" rx="8" fill="#09101d" stroke="#1e293b"/><circle cx="170" cy="56" r="30" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="170" cy="56" r="7" fill="#38bdf8"/><circle cx="510" cy="56" r="24" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="510" cy="56" r="6" fill="#38bdf8"/><ellipse cx="300" cy="56" rx="34" ry="19" fill="#fb923c" opacity=".45" stroke="#fb923c"/><ellipse cx="385" cy="56" rx="26" ry="15" fill="#fb923c" opacity=".45" stroke="#fb923c"/><text x="170" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text><text x="342" y="25" fill="#fdba74" font-size="11" text-anchor="middle">Shocked X-Ray Gas Lags</text><text x="510" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text></svg><div style="margin-top:8px"><a class="btn" href="https://65ddy4yhwg-creator.github.io/ee5d/bullet.html" target="_blank" rel="noopener">Open Live Bullet Cluster Animation ↗</a></div>`,
+ ch7_plots:`<div class="plots"><img src="${IB}fig_v19_20_weyl_maxwell_bounds_zoomed.png" alt="Path 2 bounds"><img src="${IB}fig_v19_11_pbh_asteroid_window.png" alt="Asteroid PBH window"></div><div class="cap">Left: Zoomed Path 2 (Ω_W, Ω_Q) confidence box. Right: Asteroid-mass PBH survival window.</div>`
+};
+function parseMd(md){
+  return md.split(/^## /m).filter(Boolean).map((blk,idx)=>{
+    const lines=blk.trim().split(/\n/),title=lines[0].trim();
+    let tag=`Chapter ${idx+1}`,gfx="",sum="";const bodyLines=[];
+    for(let i=1;i<lines.length;i++){
+      const ln=lines[i];
+      if(i<=2 && /^\*Tag:.*\*$/.test(ln.trim())){
+        ln.trim().slice(1,-1).split("|").forEach(p=>{const[k,...v]=p.split(":");const val=v.join(":").trim();if(/tag/i.test(k))tag=val;if(/graphic/i.test(k))gfx=val;if(/summary/i.test(k))sum=val;});
+      }else bodyLines.push(ln);
+    }
+    return {num:idx+1,title,tag,gfx,sum,paras:bodyLines.join("\n").trim().split(/\n\s*\n/).filter(Boolean)};
   });
-  let allOpen=false;
-  document.getElementById("togAll").onclick=e=>{
-    allOpen=!allOpen;
-    list.querySelectorAll(".ch").forEach(x=>{x.classList.toggle("open",allOpen);x.querySelector(".chev").textContent=allOpen?"▾":"▸";});
-    e.target.textContent=allOpen?"Collapse All Chapters":"Expand All Chapters";
-  };
+}
+fetch("./story.md",{cache:"no-store"}).then(r=>r.text()).then(md=>{
+  const chs=parseMd(md),list=document.getElementById("list");
+  list.innerHTML=chs.map((c,i)=>`<div class="ch ${i===0?"open":""}" id="ch-${c.num}"><button class="ch-btn" data-id="${c.num}"><div><div class="ch-top"><span class="tag">${esc(c.tag)}</span><span class="ch-t">${esc(c.title)}</span></div>${c.sum?`<div class="ch-s">${esc(c.sum)}</div>`:""}</div><span class="chev">${i===0?"▾":"▸"}</span></button><div class="ch-body">${c.paras.map(p=>`<p>${esc(p)}</p>`).join("")}${SVGS[c.gfx]?`<div class="gfx">${SVGS[c.gfx]}</div>`:""}</div></div>`).join("");
+  list.querySelectorAll(".ch-btn").forEach(b=>b.onclick=()=>{const x=document.getElementById("ch-"+b.dataset.id),o=x.classList.toggle("open");b.querySelector(".chev").textContent=o?"▾":"▸";});
+  let ao=false;document.getElementById("togAll").onclick=e=>{ao=!ao;list.querySelectorAll(".ch").forEach(x=>{x.classList.toggle("open",ao);x.querySelector(".chev").textContent=ao?"▾":"▸";});e.target.textContent=ao?"Collapse All Chapters":"Expand All Chapters";};
 });
 </script></body></html>
