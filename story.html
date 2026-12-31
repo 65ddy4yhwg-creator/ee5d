@@ -25,6 +25,19 @@ const SVGS={
  ch6_bullet:`<svg viewBox="0 0 680 112"><rect x="8" y="8" width="664" height="96" rx="8" fill="#09101d" stroke="#1e293b"/><circle cx="170" cy="56" r="30" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="170" cy="56" r="7" fill="#38bdf8"/><circle cx="510" cy="56" r="24" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="510" cy="56" r="6" fill="#38bdf8"/><ellipse cx="300" cy="56" rx="34" ry="19" fill="#fb923c" opacity=".45" stroke="#fb923c"/><ellipse cx="385" cy="56" rx="26" ry="15" fill="#fb923c" opacity=".45" stroke="#fb923c"/><text x="170" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text><text x="342" y="25" fill="#fdba74" font-size="11" text-anchor="middle">Shocked X-Ray Gas Lags</text><text x="510" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text></svg><div style="margin-top:8px"><a class="btn" href="https://65ddy4yhwg-creator.github.io/ee5d/bullet.html" target="_blank" rel="noopener">Open Live Bullet Cluster Animation ↗</a></div>`,
  ch7_plots:`<div class="plots"><img src="${IB}fig_v19_20_weyl_maxwell_bounds_zoomed.png" alt="Path 2 bounds"><img src="${IB}fig_v19_11_pbh_asteroid_window.png" alt="Asteroid PBH window"></div><div class="cap">Left: Zoomed Path 2 (Ω_W, Ω_Q) confidence box. Right: Asteroid-mass PBH survival window.</div>`
 };
+function renderBody(paras){
+  return paras.map(p=>{
+    const lines=p.split(/\n/),out=[];let buf=[];
+    const fl=()=>{if(buf.length){out.push(`<p>${esc(buf.join("\n"))}</p>`);buf=[];}};
+    for(const ln of lines){
+      const s=ln.trim(),m=s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/),im=s.match(/^<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*\/?>$/i);
+      if(m){fl();const raw=m[2].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);out.push(`<div class="gfx"><img src="${esc(src)}" alt="${esc(m[1])}">${m[1]?`<div class="cap">${esc(m[1])}</div>`:""}</div>`);}
+      else if(im){fl();const raw=im[1].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);const am=s.match(/\balt=["']([^"']*)["']/i),alt=am?am[1].trim():"";out.push(`<div class="gfx"><img src="${esc(src)}" alt="${esc(alt)}">${alt?`<div class="cap">${esc(alt)}</div>`:""}</div>`);}
+      else buf.push(ln);
+    }
+    fl();return out.join("");
+  }).join("");
+}
 function parseMd(md){
   return md.split(/^## /m).filter(Boolean).map((blk,idx)=>{
     const lines=blk.trim().split(/\n/),title=lines[0].trim();
@@ -40,7 +53,7 @@ function parseMd(md){
 }
 fetch("./story.md",{cache:"no-store"}).then(r=>r.text()).then(md=>{
   const chs=parseMd(md),list=document.getElementById("list");
-  list.innerHTML=chs.map((c,i)=>`<div class="ch ${i===0?"open":""}" id="ch-${c.num}"><button class="ch-btn" data-id="${c.num}"><div><div class="ch-top"><span class="tag">${esc(c.tag)}</span><span class="ch-t">${esc(c.title)}</span></div>${c.sum?`<div class="ch-s">${esc(c.sum)}</div>`:""}</div><span class="chev">${i===0?"▾":"▸"}</span></button><div class="ch-body">${c.paras.map(p=>`<p>${esc(p)}</p>`).join("")}${SVGS[c.gfx]?`<div class="gfx">${SVGS[c.gfx]}</div>`:""}</div></div>`).join("");
+  list.innerHTML=chs.map((c,i)=>`<div class="ch ${i===0?"open":""}" id="ch-${c.num}"><button class="ch-btn" data-id="${c.num}"><div><div class="ch-top"><span class="tag">${esc(c.tag)}</span><span class="ch-t">${esc(c.title)}</span></div>${c.sum?`<div class="ch-s">${esc(c.sum)}</div>`:""}</div><span class="chev">${i===0?"▾":"▸"}</span></button><div class="ch-body">${renderBody(c.paras)}${SVGS[c.gfx]?`<div class="gfx">${SVGS[c.gfx]}</div>`:""}</div></div>`).join("");
   list.querySelectorAll(".ch-btn").forEach(b=>b.onclick=()=>{const x=document.getElementById("ch-"+b.dataset.id),o=x.classList.toggle("open");b.querySelector(".chev").textContent=o?"▾":"▸";});
   let ao=false;document.getElementById("togAll").onclick=e=>{ao=!ao;list.querySelectorAll(".ch").forEach(x=>{x.classList.toggle("open",ao);x.querySelector(".chev").textContent=ao?"▾":"▸";});e.target.textContent=ao?"Collapse All Chapters":"Expand All Chapters";};
 });
