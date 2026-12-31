@@ -1,0 +1,57 @@
+[
+  {
+    "num": 1,
+    "tag": "Origins & Axioms",
+    "title": "Chapter 1: A Curious Idea & Meet \"Bert\"",
+    "summary": "Can the cosmos expand cleanly with zero constant dark energy (\u03a9_5D = 0)?",
+    "paragraphs": [
+      "EE5D started as a straightforward personal experiment: what if cosmic expansion does not require a constant vacuum dark-energy density (\u03a9_5D = 0) at all, and instead comes from how our 4D universe sits inside a 5D geometry?",
+      "To keep the math grounded and prevent endless curve-fitting, everything was anchored to five short, parameter-free Basic Axioms: exponential global expansion and local clock mapping (Axioms 1\u20132), a fixed local speed of light (Axiom 3), matter and light confined strictly to our 4D brane (Axiom 4), and vacuum-free 5D brane gravity that acts as pure 4D General Relativity locally while softening at cosmic horizon scales (Axiom 5).",
+      "To test those axioms ruthlessly against real astronomical archives, I teamed up with AI\u2014nicknamed \"Bert\" at first, and soon \"AIbert\"\u2014to build standalone verification scripts from primary public datasets."
+    ]
+  },
+  {
+    "num": 2,
+    "tag": "v1\u2013v3",
+    "title": "Chapter 2: \"AIbert\" Joins the Lab \u2014 Testing Raw Sky Data",
+    "summary": "Separating direct geometric observations from model-derived assumptions.",
+    "paragraphs": [
+      "Early cosmology tests often hide built-in priors\u2014assuming a specific early-universe model before testing a late-time curve. In EE5D, we locked onto a strict rule: trust raw sky observables and direct geometric distances, not model-inferred priors.",
+      "Our baseline H\u2080 anchor uses strictly local geometry: Cepheid distances calibrated by NGC 4258 water megamasers, Milky Way parallaxes, and LMC eclipsing binaries inside Pantheon+SH0ES, cross-checked blindly against SH0ES-2025 JWST hosts, five Pesce+2020 Hubble-flow megamasers, and eight TDCOSMO-2025 strong-lensing time delays.",
+      "Every test script was required to fetch its data live from official public archives with SHA-256 checksums so any independent reader could verify every number from scratch."
+    ]
+  },
+  {
+    "num": 3,
+    "tag": "v4\u2013v6",
+    "title": "Chapter 3: \"AIbert\" Gets Fired \u2014 Dead Ends & Kill-Tests",
+    "summary": "Why throwing out failed mechanisms mattered more than forcing a fit.",
+    "paragraphs": [
+      "The turning point in the project was learning to fire bad ideas immediately\u2014even attractive ones\u2014whenever a mathematical check or live dataset broke them.",
+      "Modified local-gravity curves at galaxy scales failed tight Solar System, strong-lensing, and wide-binary bounds. Later, the simple Open Cone curve (E = 1 + z, \u03a9_k = +1) missed DESI DR2 BAO at over 23\u03c3. An early 5D bulk flare draft, B(a) = 1 + (2a)\u2074, looked promising on supernovae until SymPy proved it demanded negative bulk energy (\u03c1_bulk < 0).",
+      "Even the clean pure-Maxwell flat-slice bulk (Path 1) failed live X-COP 12-cluster baryon fractions at +9.6\u03c3. Rather than bolting constant vacuum dark energy back on, every failed candidate was retired openly into Appendix E."
+    ]
+  },
+  {
+    "num": 4,
+    "tag": "v7\u2013v18 (Dec 2026)",
+    "title": "Chapter 4: \"AIbert\" Gets Rehired \u2014 Pure 4D GR, Asteroid PBHs & v18",
+    "summary": "Pure 4D GR locally plus asteroid-mass primordial black holes locks in Zenodo v18.",
+    "paragraphs": [
+      "Everything clicked when local gravity stayed 100% pure 4D General Relativity\u2014confirmed by Gaia DR4 wide binaries within 326 light-years (rejecting MOND at > 7\u03c3) and SLACS strong lenses (rejecting gravitational slip at 11.9\u03c3)\u2014while non-baryonic gravitating mass is carried by asteroid-mass primordial black holes (PBHs, M \u2248 2.5 \u00d7 10\u207b\u00b9\u00b3 M_sun) instead of exotic undetected particles.",
+      "Pure-GR asteroid PBHs pass cleanly through galaxy-cluster collisions (Bullet Cluster and seven other merging-cluster maps), match 149 SPARC spiral galaxies, keep dwarf galaxies like Eridanus II dynamically calm with zero exotic gamma-ray excess in Fermi-LAT + DES, and leave Solar System and pulsar timing untouched.",
+      "Dropping all early-universe priors locked the geometric expansion anchor at H\u2080 \u2248 73.3\u201373.5 km/s/Mpc and culminated in the frozen v18 release published on Zenodo (DOI: 10.5281/zenodo.24459958, Dec 27, 2026)."
+    ]
+  },
+  {
+    "num": 5,
+    "tag": "Road to v19",
+    "title": "Chapter 5: Inside the Lab Now \u2014 Path 2 & Open Questions",
+    "summary": "Flat-slice 5D Maxwell + Weyl clears cluster & bulk wave tests while keeping open puzzles front and center.",
+    "paragraphs": [
+      "With v18 anchored on Zenodo, v19 work is proceeding calmly behind the scenes around Path 2: a flat-slice (k = 0) static 5D bulk carrying both a positive-energy perpendicular Maxwell flux (\u03a9_Q) and empty-space Weyl tidal curvature (\u03a9_W), still with \u03a9_5D = 0.",
+      "A zoomed scan across Pantheon+SH0ES, DESI DR2, Pesce+2020 megamasers, TDCOSMO-2025, and X-COP clusters sharpens the Path 2 best fit to H\u2080 = 73.37 \u00b1 0.14 and \u03a9_m = 0.2870 (\u03a9_W = 0.140, \u03a9_Q = 0.0065)\u2014beating Flat GR on late-time surveys, clearing early JWST galaxies (MoM-z14 and MIDIS), preserving 1 MeV primordial nucleosynthesis (< 10\u207b\u2076 bulk term), and passing 5D tensor and coupled vector bulk wave stability across the z \u2248 3.83 horizon.",
+      "Important puzzles remain cleanly on the whiteboard for full 5D scalar perturbation work: the late-time S\u2088 clustering amplitude (\u2248 0.88 under 4D GR, with a sheet-only brane-bending sign flip below z \u2248 2), large-scale (\u2113 < 800) Cosmic Microwave Residual power even after true n_e\u00b2 clumping aligns \u03b8_*, and ~0.5% grazing-lip regulation for ~10 TeV PBH events."
+    ]
+  }
+]
