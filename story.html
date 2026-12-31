@@ -1,21 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.58}
-.card{background:#0d1424;border:1px solid #24324a;border-radius:12px;padding:16px 18px;max-width:960px;margin:0 auto}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",system-ui,sans-serif;font-size:1rem;line-height:1.6}
+.card{background:#0d1424;border:1px solid #24324a;border-radius:12px;padding:18px 20px;max-width:960px;margin:0 auto}
 .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.ttl{font-size:18px;font-weight:700;color:#fff}.sub{font-size:13px;color:#94a3b8;margin-top:2px}
-.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.ttl{font-size:1.35rem;font-weight:700;color:#fff}.sub{font-size:0.85rem;color:#94a3b8;margin-top:2px}
+.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:0.8rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{border-color:#38bdf8;color:#fff}.ch{border:1px solid #1e293b;border-radius:10px;margin-bottom:10px;background:#0a101d;overflow:hidden}
-.ch-btn{width:100%;background:none;border:0;color:#f8fafc;padding:12px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch-btn{width:100%;background:none;border:0;color:#f8fafc;padding:13px 15px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ch-btn:hover{background:#111b30}.ch-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tag{background:#0c223d;color:#7dd3fc;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:11.5px;font-weight:600}
-.ch-t{font-size:15.5px;font-weight:700;color:#fff}.ch-s{font-size:13px;color:#94a3b8;margin-top:3px}.chev{font-size:14px;color:#38bdf8;font-weight:700;flex:none}
+.tag{background:#0c223d;color:#7dd3fc;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:0.72rem;font-weight:600}
+.ch-t{font-size:1.05rem;font-weight:700;color:#fff}.ch-s{font-size:0.85rem;color:#94a3b8;margin-top:3px}.chev{font-size:0.9rem;color:#38bdf8;font-weight:700;flex:none}
 .ch-body{display:none;padding:4px 16px 16px;border-top:1px solid #1e293b;color:#e2e8f0}.ch.open .ch-body{display:block}
-.ch-body p{margin:11px 0 0;white-space:pre-line}.gfx{margin:14px 0 4px;background:#070b14;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
-.gfx svg,.gfx img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}.cap{font-size:12px;color:#94a3b8;margin-top:6px}
+.ch-body p{margin:12px 0 0;font-size:1rem;white-space:pre-line}.gfx{margin:14px 0 4px;background:#070b14;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
+.gfx svg,.gfx img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}.cap{font-size:0.8rem;color:#94a3b8;margin-top:6px}
 .plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-</style></head><body><div class="card"><div class="hdr"><div><div class="ttl">The Story of EE5D</div><div class="sub">Click any chapter to read — edited directly via story.md on GitHub</div></div><button class="btn" id="togAll">Expand All Chapters</button></div><div id="list"></div></div>
+</style></head><body><div class="card"><div class="hdr"><div><div class="ttl">The Story of EE5D</div><div class="sub">Click any chapter to read — edited directly via story.md on GitHub</div></div><div class="ctrls"><button class="btn" id="fMinus">A−</button><button class="btn" id="fPlus">A+</button><button class="btn" id="togAll">Expand All Chapters</button></div></div><div id="list"></div></div>
 <script>
 const IB="./",esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let fs=18;document.getElementById("fMinus").onclick=()=>{fs=Math.max(13,fs-1);document.documentElement.style.fontSize=fs+"px";};
+document.getElementById("fPlus").onclick=()=>{fs=Math.min(24,fs+1);document.documentElement.style.fontSize=fs+"px";};
 const SVGS={
  ch1_clock:`<svg viewBox="0 0 680 112"><rect x="8" y="8" width="315" height="96" rx="8" fill="#131c31" stroke="#334155"/><text x="165" y="31" fill="#fca5a5" font-size="13" font-weight="700" text-anchor="middle">Standard 95% Invisible Sector</text><rect x="26" y="44" width="188" height="20" rx="4" fill="#ef4444" opacity=".8"/><rect x="218" y="44" width="74" height="20" rx="4" fill="#f59e0b" opacity=".85"/><rect x="296" y="44" width="14" height="20" rx="4" fill="#38bdf8"/><text x="165" y="86" fill="#94a3b8" font-size="11.5" text-anchor="middle">68% Dark Energy · 27% Dark Matter · 5% Normal</text><rect x="357" y="8" width="315" height="96" rx="8" fill="#0c223d" stroke="#0284c7"/><text x="514" y="31" fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle">EE5D Question: 4D Slice in 5D</text><text x="514" y="59" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Zero Dark Energy (Ω_5D = 0)</text><text x="514" y="85" fill="#bae6fd" font-size="11.5" text-anchor="middle">Misreading our own 4D cosmic clock?</text></svg>`,
  ch2_bert:`<svg viewBox="0 0 680 108"><rect x="8" y="8" width="664" height="92" rx="8" fill="#0b1326" stroke="#1e293b"/><path d="M40 72 Q340 24 640 72" fill="none" stroke="#38bdf8" stroke-width="3"/><circle cx="340" cy="48" r="5" fill="#fff"/><text x="340" y="29" fill="#7dd3fc" font-size="12.5" font-weight="700" text-anchor="middle">5D Spacetime Bulk (Version 1 with Bert)</text><text x="340" y="88" fill="#e2e8f0" font-size="12" text-anchor="middle">Global 4D Brane · Exponential Clock Mapping · Constant Local Light Speed</text></svg>`,
