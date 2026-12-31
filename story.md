@@ -3,8 +3,8 @@
 
 I am an engineer who likes solving complex puzzles and mysteries, rather than a cosmologist or astrophysicist.  There are also a few general rules that I have found to be generally applicable during my career; Miller's law of 7±2 where things (e.g. organisations, software, systems)  should be chunked  down to 5 to 9 elements, and the US army's KISS rule (Keep It Simple Stupid) where the simpler something is, the better. I am someone who looked at the standard picture of the universe and felt that something didn't quite add up. Modern cosmology tells us that 95% of everything in existence is invisible — 68% "dark energy" pushing space apart at an accelerating rate, and 27% "dark matter" holding galaxies together — yet after decades of searching, nobody has ever detected a single particle of either one in a laboratory.
 
-‎![My Cappy Caption](<img width="1376" height="768" alt="fig_v19_10_nanograv15_cavitation" src="https://github.com/user-attachments/assets/90a9a6b6-1b32-4f4a-87f5-32049c8271b3" />
-.png)
+‎
+![My Cappy Caption](fig_v19_10_nanograv_cavitation)
 
 So I asked myself a naive, stubborn question: What if the missing 95% isn't exotic stuff hiding in the dark at all? What if it's a side effect of geometry — specifically, what if our 4D universe (3D space + time) is a slice inside a 5D spacetime, and the way clocks tick and light travels across cosmic scales naturally looks like acceleration without any dark energy?
 
