@@ -1,0 +1,192 @@
+[
+  {
+    "id": 1,
+    "benchmark": "Constant Dark Energy (No Evolving DE)",
+    "planck": "\u2705 Constant \u03a9_\u039b",
+    "pantheon": "\u2705 Constant \u03a9_\u039b",
+    "dyn_de": "\u274c Needs evolving w\u2080\u2013w\u2090",
+    "mond": "\u274c Not native (needs DE)",
+    "ee5d": "\u2705 Constant \u03a9_5D = 0",
+    "note": "Both \u039bCDM (constant \u03a9_\u039b) and EE5D (constant \u03a9_5D = 0) avoid arbitrary evolving w\u2080\u2013w\u2090 fields; Path 2 uses a flat-slice (k = 0) 5D bulk with Maxwell flux and Weyl curvature."
+  },
+  {
+    "id": 2,
+    "benchmark": "Constant Non-Baryonic Matter",
+    "planck": "\u2705 Constant \u03a9_CDM (unconfirmed)",
+    "pantheon": "\u2705 Constant \u03a9_CDM (unconfirmed)",
+    "dyn_de": "\u2705 Constant \u03a9_CDM",
+    "mond": "\u26a0\ufe0f Clusters need ~2 eV \u03bd",
+    "ee5d": "\u2705 Constant PBH share",
+    "note": "EE5D uses asteroid-mass PBHs (M \u2248 2.5 \u00d7 10\u207b\u00b9\u00b3 M_sun = 4.97 \u00d7 10\u00b2\u2070 g, zero exotic particles), clearing the 4.42-decade survival window, X-COP, pulsar flybys, and dwarf-galaxy bounds."
+  },
+  {
+    "id": 3,
+    "benchmark": "Geometric Expansion (H\u2080)",
+    "planck": "\u274c Tension (~5\u03c3; 67.4 vs 73+)",
+    "pantheon": "\u2705 Fits local H\u2080 (\u224873.3\u201373.5)",
+    "dyn_de": "\u26a0\ufe0f Eases (extra dials)",
+    "mond": "\u274c Not native",
+    "ee5d": "\u2705 Pass (H\u2080 \u2248 73.37)",
+    "note": "Zoomed Path 2 best fit gives H\u2080 = 73.37 (1\u03c3: 73.25\u201373.52) and \u03a9_m = 0.2870 (1\u03c3: 0.2704\u20130.2995) at \u03a9_W = 0.140, \u03a9_Q = 0.0065 (\u03c7\u00b2_min = 1,468.70; both \u03a9_W and \u03a9_Q > 4.3\u03c3)."
+  },
+  {
+    "id": 4,
+    "benchmark": "Dec 3 JWST Hosts & Megamasers",
+    "planck": "\u274c Tension vs JWST/masers",
+    "pantheon": "\u2705 Consistent",
+    "dyn_de": "\u26a0\ufe0f Extra dials",
+    "mond": "\u274c Not native",
+    "ee5d": "\u2705 Pass",
+    "note": "Consistent with geometric SH0ES-2025 JWST hosts (73.17\u201374.88 \u00b1 1.11\u20131.97) and 5 Pesce+2020 Hubble-flow water megamasers (arXiv:2001.09213) with zero CMB prior."
+  },
+  {
+    "id": 5,
+    "benchmark": "DESI DR2 BAO & SNe (Pantheon+, Dovekie, Union3)",
+    "planck": "\u26a0\ufe0f Tension w/ Pantheon+SH0ES",
+    "pantheon": "\u26a0\ufe0f Baseline (Flat GR \u03c7\u00b2=1,465.35)",
+    "dyn_de": "\u2705 Pass (extra w\u2080\u2013w\u2090 dials)",
+    "mond": "\u274c Not native",
+    "ee5d": "\u2705 Pass (beats Flat GR)",
+    "note": "Path 2 improves over Flat GR across Base (\u0394\u03c7\u00b2 = \u22124.95 to \u22125.91), DES-Dovekie (\u0394\u03c7\u00b2 = \u22123.40 to \u22123.74), and Union3 (\u0394\u03c7\u00b2 = \u22124.58 to \u22124.80), with r_d,BAO \u2248 135.5\u2013135.8 Mpc."
+  },
+  {
+    "id": 6,
+    "benchmark": "Strong-Lensing Time Delays (TDCOSMO-2025)",
+    "planck": "\u26a0\ufe0f Tension under H\u2080=67.4",
+    "pantheon": "\u2705 Consistent (H\u2080\u224873)",
+    "dyn_de": "\u26a0\ufe0f Extra dials",
+    "mond": "\u274c Relativistic versions tuned",
+    "ee5d": "\u2705 Pass (8 lenses)",
+    "note": "Matches all 8 TDCOSMO-2025 time-delay lenses cleanly (\u03c7\u00b2 = 6.87\u20136.91) with zero re-tuning."
+  },
+  {
+    "id": 7,
+    "benchmark": "Cosmic Growth (eBOSS BAO+RSD)",
+    "planck": "\u26a0\ufe0f Higher BAO+RSD \u03c7\u00b2",
+    "pantheon": "\u26a0\ufe0f Higher BAO \u03c7\u00b2; S\u2088\u22480.876",
+    "dyn_de": "\u26a0\ufe0f Model-dependent",
+    "mond": "\u274c Over-clumps",
+    "ee5d": "\u26a0\ufe0f Mixed (S\u2088 & z<2 open)",
+    "note": "eBOSS BAO and RSD fit well under 4D GR (ePure = 9.80\u201310.60, eRSD = 13.05\u201313.97), but S\u2088 = 0.880\u20130.881 \u00b1 0.037 stays near Flat GR, and brane-only \u03b2_kin crosses zero near z \u2248 1.9\u20132.5 (pending full 5D scalar perturbations)."
+  },
+  {
+    "id": 8,
+    "benchmark": "CMB Afterglow (TT Spectrum)",
+    "planck": "\u2705 Fits w/ 6 tuned params",
+    "pantheon": "\u274c Fails (~8% r_d gap)",
+    "dyn_de": "\u2705 Fits w/ tuned fields",
+    "mond": "\u274c Fails / needs add-ons",
+    "ee5d": "\u26a0\ufe0f Partial (\u03b8_* aligns)",
+    "note": "Smooth Path 2 gives 100 \u03b8_* = 1.076 (\u03c7\u00b2 = 19,764). True n_e\u00b2 clumping in CAMB (C_clump = 2.05\u20132.13, N_eff = 3.044) aligns 100 \u03b8_* = 1.0413 (z_* \u2248 1,150) and Fluid cs2 = 0 drops \u03c7\u00b2_tot to 1,318.7\u20131,534.2 vs Planck 238.8; \u2113 < 800 power remains open for 5D scalar perturbations."
+  },
+  {
+    "id": 9,
+    "benchmark": "CMB Polarization (TE / EE)",
+    "planck": "\u2705 Fits w/ 6 tuned params",
+    "pantheon": "\u274c Fails (~8% offset)",
+    "dyn_de": "\u2705 Fits",
+    "mond": "\u26a0\ufe0f Needs extra fields",
+    "ee5d": "\u26a0\ufe0f Partial (low-\u2113 open)",
+    "note": "Full TE and EE spectra run in CAMB 2.1.0: small scales (\u2113 \u2265 800) improve strongly with Fluid cs2 = 0 (\u03c7\u00b2_\u2265800 = 362.2 vs 811.7 at cs2 = 1), while low-\u2113 polarization awaits 5D scalar perturbations."
+  },
+  {
+    "id": 10,
+    "benchmark": "1 MeV Primordial Nucleosynthesis",
+    "planck": "\u2705 Pass (lab constants)",
+    "pantheon": "\u2705 Pass (lab constants)",
+    "dyn_de": "\u2705 Pass (if early-safe)",
+    "mond": "\u2705 Pass (4D GR early)",
+    "ee5d": "\u2705 Pass",
+    "note": "At 1 MeV (z \u2248 10\u2079), the bulk Maxwell term is < 10\u207b\u2076 of radiation (6.9\u20138.2 \u00d7 10\u207b\u2077), preserving standard early-past expansion with \u0394Y_p = +0.0000."
+  },
+  {
+    "id": 11,
+    "benchmark": "COBE/FIRAS \u03bc-Distortion (Early Light)",
+    "planck": "\u2705 Pass",
+    "pantheon": "\u2705 Pass",
+    "dyn_de": "\u2705 Pass",
+    "mond": "\u2705 Pass",
+    "ee5d": "\u2705 Pass",
+    "note": "Asteroid-mass PBHs (~2.5 \u00d7 10\u207b\u00b9\u00b3 M_sun) and smooth early expansion preserve a clean Planckian early-light spectrum."
+  },
+  {
+    "id": 12,
+    "benchmark": "Gravitational Waves (GW170817, PTA, LISA, LVK)",
+    "planck": "\u2705 Pass (c_T = c)",
+    "pantheon": "\u2705 Pass (c_T = c)",
+    "dyn_de": "\u2705 Pass (if tuned)",
+    "mond": "\u26a0\ufe0f Model-dependent",
+    "ee5d": "\u2705 Pass",
+    "note": "c_T = c natively; 5D tensor and coupled vector bulk waves cross f(R) = 0 (z \u2248 3.83) smoothly to z = 0; PBHs sit 1.47 billion\u00d7 below NANOGrav and 513\u00d7 below SKA; ~10 TeV brane PBHs fall in LISA ~13\u201316 mHz (grazing-lip \u03b2/H regulation open)."
+  },
+  {
+    "id": 13,
+    "benchmark": "Early JWST Massive Black Holes",
+    "planck": "\u26a0\ufe0f Needs super-Eddington",
+    "pantheon": "\u26a0\ufe0f Tight (~12.9 Gyr age)",
+    "dyn_de": "\u26a0\ufe0f Tight",
+    "mond": "\u26a0\ufe0f Tight",
+    "ee5d": "\u2705 Pass",
+    "note": "Path 2 cosmic age at z = 14.44 (240.4\u2013254.0 Myr) exceeds MoM-z14's 4 Myr burst by > 22\u201360\u00d7; MIDIS 6 Little Red Dots favor Gas-Obscured AGN on 5/6 sources growing at 23.3%\u201355.2% Eddington."
+  },
+  {
+    "id": 14,
+    "benchmark": "X-COP 12 Galaxy Clusters (Baryon Fraction)",
+    "planck": "\u26a0\ufe0f Passes w/ exotic CDM",
+    "pantheon": "\u26a0\ufe0f Passes w/ exotic CDM",
+    "dyn_de": "\u26a0\ufe0f Passes w/ exotic CDM",
+    "mond": "\u274c Needs ~2 eV \u03bd",
+    "ee5d": "\u2705 Pass (\u03a9_m \u2248 0.287)",
+    "note": "Live X-COP (arXiv:1805.00034) yields f_b = 14.45%\u201314.55% \u00b1 0.69% (\u03a9_m,imp = 0.287 \u00b1 0.014). Path 2 best fit (\u03a9_m = 0.2870) matches cleanly, whereas pure-Maxwell Path 1 (\u03a9_m = 0.1970) fails at +9.6\u03c3."
+  },
+  {
+    "id": 15,
+    "benchmark": "61 SLACS Strong Lenses",
+    "planck": "\u26a0\ufe0f Needs exotic CDM halos",
+    "pantheon": "\u26a0\ufe0f Needs exotic CDM halos",
+    "dyn_de": "\u26a0\ufe0f Needs exotic CDM halos",
+    "mond": "\u274c Under-predicts",
+    "ee5d": "\u2705 Pass (Pure-GR PBHs)",
+    "note": "Pure-GR PBH mass profiles match SLACS strong lenses cleanly (N = 30 subsample rejects a 0.75\u00d7 gravitational slip at 11.9\u03c3)."
+  },
+  {
+    "id": 16,
+    "benchmark": "Bullet Cluster (1E 0657\u2212558)",
+    "planck": "\u26a0\ufe0f Needs exotic CDM halos",
+    "pantheon": "\u26a0\ufe0f Needs exotic CDM halos",
+    "dyn_de": "\u26a0\ufe0f Needs exotic CDM halos",
+    "mond": "\u274c Needs ~2 eV \u03bd",
+    "ee5d": "\u2705 Pass (Pure-GR PBHs)",
+    "note": "Collisionless pure-GR asteroid PBHs track weak-lensing peaks while shocked X-ray gas lags behind (verified across 8 merging-cluster maps)."
+  },
+  {
+    "id": 17,
+    "benchmark": "149 SPARC Spiral Galaxies",
+    "planck": "\u26a0\ufe0f Needs exotic CDM halos",
+    "pantheon": "\u26a0\ufe0f Needs exotic CDM (per galaxy)",
+    "dyn_de": "\u26a0\ufe0f Needs exotic CDM halos",
+    "mond": "\u2705 Pass (no CDM)",
+    "ee5d": "\u2705 Pass (Pure-GR PBHs)",
+    "note": "Pure-GR baryons plus asteroid-PBH gravitating matter fit SPARC rotation curves without exotic particles."
+  },
+  {
+    "id": 18,
+    "benchmark": "46 Pace LVDB Dwarf Galaxies",
+    "planck": "\u26a0\ufe0f Needs exotic CDM subhalos",
+    "pantheon": "\u26a0\ufe0f Needs exotic CDM subhalos",
+    "dyn_de": "\u26a0\ufe0f Needs exotic CDM subhalos",
+    "mond": "\u26a0\ufe0f Satellite tension",
+    "ee5d": "\u2705 Pass (Pure-GR PBHs)",
+    "note": "Asteroid PBHs keep Eridanus II dynamically calm (1.67 \u00d7 10\u00b2\u2074 yr relaxation vs 534 Myr\u201354 Gyr for 30 M_sun) with 0 exotic gamma-ray excess in Fermi-LAT + DES 45 dwarfs."
+  },
+  {
+    "id": 19,
+    "benchmark": "Local Gravity (Solar System, Wide Binaries, NS/BHs)",
+    "planck": "\u2705 Pure 4D GR",
+    "pantheon": "\u2705 Pure 4D GR",
+    "dyn_de": "\u2705 Pure 4D GR (if screened)",
+    "mond": "\u274c Over-predicts (+26%)",
+    "ee5d": "\u2705 Pure 4D GR",
+    "note": "Gaia DR4 326 ly (100 pc) wide binaries give G_eff / G = 1.221 \u00b1 0.166 (rejecting MOND > 7\u03c3); asteroid-PBH 1 AU flyby mean wait is 1,260 yr (0.56 m over 10 yr), leaving Solar System & pulsar timing untouched."
+  }
+]

@@ -1,0 +1,20 @@
+﻿Empirical Benchmark,ΛCDM (Planck),ΛCDM (Pantheon+),Dynamical DE,Standard MOND,EE5D,EE5D Note Link
+Constant Dark Energy (No Evolving DE),✅ Constant Ω_Λ,✅ Constant Ω_Λ,❌ Needs evolving w₀–wₐ,❌ Not native (needs DE),✅ Constant Ω_5D = 0,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-1
+Constant Non-Baryonic Matter,✅ Constant Ω_CDM (unconfirmed),✅ Constant Ω_CDM (unconfirmed),✅ Constant Ω_CDM,⚠️ Clusters need ~2 eV ν,✅ Constant PBH share,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-2
+Geometric Expansion (H₀),❌ Tension (~5σ; 67.4 vs 73+),✅ Fits local H₀ (≈73.3–73.5),⚠️ Eases (extra dials),❌ Not native,✅ Pass (H₀ ≈ 73.37),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-3
+Dec 3 JWST Hosts & Megamasers,❌ Tension vs JWST/masers,✅ Consistent,⚠️ Extra dials,❌ Not native,✅ Pass,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-4
+"DESI DR2 BAO & SNe (Pantheon+, Dovekie, Union3)",⚠️ Tension w/ Pantheon+SH0ES,"⚠️ Baseline (Flat GR χ²=1,465.35)",✅ Pass (extra w₀–wₐ dials),❌ Not native,✅ Pass (beats Flat GR),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-5
+Strong-Lensing Time Delays (TDCOSMO-2025),⚠️ Tension under H₀=67.4,✅ Consistent (H₀≈73),⚠️ Extra dials,❌ Relativistic versions tuned,✅ Pass (8 lenses),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-6
+Cosmic Growth (eBOSS BAO+RSD),⚠️ Higher BAO+RSD χ²,⚠️ Higher BAO χ²; S₈≈0.876,⚠️ Model-dependent,❌ Over-clumps,⚠️ Mixed (S₈ & z<2 open),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-7
+CMB Afterglow (TT Spectrum),✅ Fits w/ 6 tuned params,❌ Fails (~8% r_d gap),✅ Fits w/ tuned fields,❌ Fails / needs add-ons,⚠️ Partial (θ_* aligns),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-8
+CMB Polarization (TE / EE),✅ Fits w/ 6 tuned params,❌ Fails (~8% offset),✅ Fits,⚠️ Needs extra fields,⚠️ Partial (low-ℓ open),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-9
+1 MeV Primordial Nucleosynthesis,✅ Pass (lab constants),✅ Pass (lab constants),✅ Pass (if early-safe),✅ Pass (4D GR early),✅ Pass,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-10
+COBE/FIRAS μ-Distortion (Early Light),✅ Pass,✅ Pass,✅ Pass,✅ Pass,✅ Pass,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-11
+"Gravitational Waves (GW170817, PTA, LISA, LVK)",✅ Pass (c_T = c),✅ Pass (c_T = c),✅ Pass (if tuned),⚠️ Model-dependent,✅ Pass,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-12
+Early JWST Massive Black Holes,⚠️ Needs super-Eddington,⚠️ Tight (~12.9 Gyr age),⚠️ Tight,⚠️ Tight,✅ Pass,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-13
+X-COP 12 Galaxy Clusters (Baryon Fraction),⚠️ Passes w/ exotic CDM,⚠️ Passes w/ exotic CDM,⚠️ Passes w/ exotic CDM,❌ Needs ~2 eV ν,✅ Pass (Ω_m ≈ 0.287),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-14
+61 SLACS Strong Lenses,⚠️ Needs exotic CDM halos,⚠️ Needs exotic CDM halos,⚠️ Needs exotic CDM halos,❌ Under-predicts,✅ Pass (Pure-GR PBHs),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-15
+Bullet Cluster (1E 0657−558),⚠️ Needs exotic CDM halos,⚠️ Needs exotic CDM halos,⚠️ Needs exotic CDM halos,❌ Needs ~2 eV ν,✅ Pass (Pure-GR PBHs),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-16
+149 SPARC Spiral Galaxies,⚠️ Needs exotic CDM halos,⚠️ Needs exotic CDM (per galaxy),⚠️ Needs exotic CDM halos,✅ Pass (no CDM),✅ Pass (Pure-GR PBHs),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-17
+46 Pace LVDB Dwarf Galaxies,⚠️ Needs exotic CDM subhalos,⚠️ Needs exotic CDM subhalos,⚠️ Needs exotic CDM subhalos,⚠️ Satellite tension,✅ Pass (Pure-GR PBHs),https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-18
+"Local Gravity (Solar System, Wide Binaries, NS/BHs)",✅ Pure 4D GR,✅ Pure 4D GR,✅ Pure 4D GR (if screened),❌ Over-predicts (+26%),✅ Pure 4D GR,https://65ddy4yhwg-creator.github.io/ee5d/scorecard.html#note-19

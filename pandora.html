@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#070b14;color:#e2e8f0;display:flex;justify-content:center;padding:10px}
+.card{width:100%;max-width:880px;background:#0e1527;border:1px solid #1e293b;border-radius:12px;padding:14px}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ttl{font-size:15px;font-weight:700;color:#f8fafc}.sub{font-size:12px;color:#94a3b8}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer;font-weight:600}
+button:hover{background:#334155}button.act{background:#0284c7;border-color:#38bdf8;color:#fff}button.warn{background:#b91c1c;border-color:#f87171;color:#fff}
+input[type=range]{flex:1;min-width:130px;accent-color:#38bdf8}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#070b14;border:1px solid #1e293b}
+</style></head><body><div class="card"><div class="hdr"><div>
+<div class="ttl" id="hdrTtl"></div><div class="sub" id="hdrSub"></div></div>
+<div style="font-size:11px;color:#38bdf8;font-weight:600" id="hdrTag"></div></div>
+<canvas id="cv" width="860" height="460"></canvas><div class="ctrls">
+<button id="btnPlay" class="act">Pause</button><button id="btnReset">Replay</button><button id="btnNow">Go to Current Data</button>
+<input id="scrub" type="range" min="0" max="1000" value="0"><button id="btnMode" class="act">Model: EE5D (PBHs + Gas)</button>
+</div></div><script>
+fetch("./pandora_data.json").then(r=>r.json()).then(D=>{;const  cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+document.getElementById("hdrTtl").textContent=`Pandora's Cluster (Abell 2744, z = ${D.z}) \u2014 4-Way Multi-Cluster Collision`;
+document.getElementById("hdrSub").textContent=`4 PBH subclusters (~${D.fpbh}%) pass cleanly through; colliding gas (~${D.fgas}%) stalls in the central X-ray pool & Mach ${D.mnw}/${D.mse} shocks`;
+document.getElementById("hdrTag").textContent=`EE5D v19 (Path 2 k=0 Maxwell+Weyl | Jauzac+16 / Chandra ${D.exp_ks} ks)`;
+const btnPlay=document.getElementById("btnPlay"), btnReset=document.getElementById("btnReset"), btnNow=document.getElementById("btnNow"), scrub=document.getElementById("scrub"), btnMode=document.getElementById("btnMode");
+let playing=true, baryOnly=false, tProg=0, lastTs=null;
+const CX=430, CY=235, SC=0.33, toPx=p=>({x:CX+p[0]*SC, y:CY-p[1]*SC});
+const SUB={Core:toPx(D.sub.Core), N:toPx(D.sub.N), NW:toPx(D.sub.NW), W:toPx(D.sub.W_bis)};
+const REM={X1:toPx(D.rem.X1), X3:toPx(D.rem.X3), X2:toPx(D.rem.X2), XC:toPx(D.rem.XC)};
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0; return s/4294967296;};}
+function clump(n,rM,seed){const r=rng(seed),a=[];for(let i=0;i<n;i++){const t=r()*Math.PI*2,d=Math.pow(r(),0.75)*rM;a.push({dx:Math.cos(t)*d,dy:Math.sin(t)*d,s:1.1+r()*1.5});}return a;}
+const pbhP={Core:clump(150,48,11), N:clump(105,36,22), NW:clump(115,38,33), W:clump(100,34,44)};
+const gasP={X1:clump(95,30,55), X3:clump(75,26,66), X2:clump(80,28,77), XC:clump(110,36,88)};
+function easeOut(x){return 1-Math.pow(1-x,2.0);}
+function contours(x,y,r,col){ctx.save();ctx.strokeStyle=col;ctx.setLineDash([5,4]);ctx.lineWidth=1.1;for(let k=1;k<=3;k++){ctx.globalAlpha=0.44-k*0.09;ctx.beginPath();ctx.arc(x,y,r*k*0.48,0,Math.PI*2);ctx.stroke();}ctx.restore();}
+function star(x,y,r,col){ctx.save();ctx.fillStyle=col;ctx.strokeStyle="#fff";ctx.lineWidth=1.2;ctx.beginPath();for(let i=0;i<10;i++){const rd=(i%2===0)?r:r*0.44,a=i*Math.PI/5-Math.PI/2;i===0?ctx.moveTo(x+Math.cos(a)*rd,y+Math.sin(a)*rd):ctx.lineTo(x+Math.cos(a)*rd,y+Math.sin(a)*rd);}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
+function box(x,y,w,h,fill,strk,lw){ctx.fillStyle=fill;ctx.strokeStyle=strk;ctx.lineWidth=lw;ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);}
+function render(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.strokeStyle="#131c31"; ctx.lineWidth=1;
+  for(let x=0;x<cv.width;x+=43){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
+  for(let y=0;y<cv.height;y+=43){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+  const p=tProg, pHit=0.44, keys=["Core","N","NW","W"], rMap=["X1","X3","X2","XC"];
+  const pos={}, gPos={};
+  for(let i=0;i<4;i++){
+    const k=keys[i], rk=rMap[i], T=SUB[k], R=REM[rk];
+    const ang=Math.atan2(T.y-CY, T.x-CX), vx=Math.cos(ang), vy=Math.sin(ang);
+    if(p<pHit){
+      const u=1-p/pHit, sIn=(k==="Core")?175:210;
+      pos[k]={x:CX-vx*sIn*u, y:CY-vy*sIn*u}; gPos[rk]={x:pos[k].x, y:pos[k].y};
+    } else {
+      const f=(p-pHit)/(1-pHit), ef=easeOut(f);
+      pos[k]={x:CX+(T.x-CX)*f, y:CY+(T.y-CY)*f};
+      gPos[rk]={x:CX+(R.x-CX)*ef, y:CY+(R.y-CY)*ef};
+    }
+  }
+  if(!baryOnly){for(const k of keys) contours(pos[k].x,pos[k].y,k==="Core"?74:54,"#38bdf8");}
+  else{contours(REM.XC.x,REM.XC.y,78,"#f87171");}
+  if(!baryOnly){
+    ctx.fillStyle="rgba(56,189,248,0.45)";
+    for(const k of keys) for(const q of pbhP[k]){ctx.beginPath();ctx.arc(pos[k].x+q.dx,pos[k].y+q.dy,q.s,0,Math.PI*2);ctx.fill();}
+  }
+  if(p>=pHit){
+    const g=ctx.createRadialGradient(gPos.XC.x,gPos.XC.y,6,gPos.XC.x,gPos.XC.y,92);
+    g.addColorStop(0,"rgba(253,224,71,0.72)"); g.addColorStop(0.45,"rgba(251,146,60,0.40)"); g.addColorStop(1,"rgba(239,68,68,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(gPos.XC.x,gPos.XC.y,92,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle=(p>=pHit)?"rgba(251,146,60,0.68)":"rgba(251,146,60,0.52)";
+  for(const rk of rMap){
+    const sp=(p>=pHit)?0.78:1.0;
+    for(const q of gasP[rk]){ctx.beginPath();ctx.arc(gPos[rk].x+q.dx*sp,gPos[rk].y+q.dy*sp,q.s,0,Math.PI*2);ctx.fill();}
+  }
+  if(p>=pHit+0.03){
+    const f=(p-pHit)/(1-pHit);
+    ctx.save(); ctx.strokeStyle=`rgba(253,224,71,${(0.82*Math.min(1,f*1.4)).toFixed(2)})`; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.arc(CX,CY,165*f, -2.9, -2.1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX,CY,170*f, 0.3, 1.15); ctx.stroke();
+    if(p>0.84){ctx.fillStyle="#fde047";ctx.font="bold 11px system-ui,sans-serif";ctx.fillText(`NW Shock (M=${D.mnw})`,CX-168,CY-148);ctx.fillText(`SE Shock (M=${D.mse})`,CX+95,CY+155);}
+    ctx.restore();
+  }
+  for(const k of keys) star(pos[k].x,pos[k].y,k==="Core"?8:6.5,"#38bdf8");
+  ctx.font="bold 11px system-ui,sans-serif"; ctx.fillStyle="#e0f2fe";
+  ctx.fillText("Core",pos.Core.x-36,pos.Core.y+18); ctx.fillText("N",pos.N.x+10,pos.N.y-6);
+  ctx.fillText("NW",pos.NW.x+11,pos.NW.y+4); ctx.fillText("W_bis",pos.W.x+11,pos.W.y+6);
+  if(p>=pHit+0.15){ctx.fillStyle="#fed7aa";ctx.fillText("Stalled Central Chandra Gas (X1/X2/X3)",gPos.XC.x-115,gPos.XC.y-12);}
+  box(14,14,342,58,"rgba(15,23,42,0.88)",baryOnly?"#ef4444":"#38bdf8",1.2);
+  ctx.fillStyle=baryOnly?"#fca5a5":"#bae6fd";ctx.font="bold 12px system-ui,sans-serif";
+  ctx.fillText(baryOnly?"Baryons Only (No PBHs): FAILS":"EE5D Pure-GR PBHs + Gas: PASS",26,34);
+  ctx.fillStyle="#cbd5e1";ctx.font="11px system-ui,sans-serif";
+  ctx.fillText(baryOnly?`Central stalled gas misses 4 outer peaks; ~6.7x short`:`f_PBH = ${D.fpbh}% | 4-halo pbh chi2 = ${D.chi2.toFixed(2)} | M_250=${D.msum}e14`,26,54);
+  box(cv.width-265,cv.height-64,251,50,"rgba(15,23,42,0.85)","#334155",1);
+  ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(cv.width-248,cv.height-46,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e2e8f0";ctx.font="11px system-ui,sans-serif";ctx.fillText(`4 BCGs + Pure-GR PBH Halos (~${D.fpbh}%)`,cv.width-236,cv.height-42);
+  ctx.fillStyle="#fb923c";ctx.beginPath();ctx.arc(cv.width-248,cv.height-27,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e2e8f0";ctx.fillText(`Stalled Central X-Ray Gas Pool (~${D.fgas}%)`,cv.width-236,cv.height-23);
+}
+function tick(ts){if(lastTs===null)lastTs=ts;const dt=(ts-lastTs)/1000;lastTs=ts;if(playing){tProg+=dt/8.5;if(tProg>1)tProg=0;scrub.value=Math.round(tProg*1000);btnNow.className=(tProg>0.99?"act":"");}render();requestAnimationFrame(tick);}
+btnPlay.onclick=()=>{playing=!playing;if(playing&&tProg>=0.999)tProg=0;btnPlay.textContent=playing?"Pause":"Play";btnPlay.className=playing?"act":"";btnNow.className="";};
+btnReset.onclick=()=>{tProg=0;playing=true;btnPlay.textContent="Pause";btnPlay.className="act";btnNow.className="";};
+btnNow.onclick=()=>{tProg=1;playing=false;scrub.value=1000;btnPlay.textContent="Play";btnPlay.className="";btnNow.className="act";};
+scrub.oninput=()=>{tProg=scrub.value/1000;playing=false;btnPlay.textContent="Play";btnPlay.className="";btnNow.className=(tProg>0.99?"act":"");};
+btnMode.onclick=()=>{baryOnly=!baryOnly;btnMode.textContent=baryOnly?"Model: Baryons Only (No PBHs)":"Model: EE5D (PBHs + Gas)";btnMode.className=baryOnly?"warn":"act";};
+requestAnimationFrame(tick);});</script></body></html>

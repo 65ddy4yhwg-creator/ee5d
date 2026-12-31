@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:#070b14;color:#e2e8f0;display:flex;justify-content:center;padding:10px}
+  .card{width:100%;max-width:880px;background:#0e1527;border:1px solid #1e293b;border-radius:12px;padding:14px}
+  .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .ttl{font-size:15px;font-weight:700;color:#f8fafc}
+  .sub{font-size:12px;color:#94a3b8}
+  .ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer;font-weight:600}
+  button:hover{background:#334155}
+  button.act{background:#0284c7;border-color:#38bdf8;color:#fff}
+  button.warn{background:#b91c1c;border-color:#f87171;color:#fff}
+  input[type=range]{flex:1;min-width:130px;accent-color:#38bdf8}
+  canvas{width:100%;height:auto;display:block;border-radius:8px;background:#070b14;border:1px solid #1e293b}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hdr">
+    <div>
+      <div class="ttl">Baby Bullet (MACS J0025.4&#8722;1222, z = 0.5857) &#8212; 2D Merger Simulation</div>
+      <div class="sub">Pure-GR PBHs (~90%, &#963;/M ~ 10&#8315;&#179;&#178; cm&#178;/g) pass cleanly through; colliding X-ray gas (~9%) stalls in the center</div>
+    </div>
+    <div style="font-size:11px;color:#38bdf8;font-weight:600">EE5D v19 (Path 2 k=0 Maxwell+Weyl | Brada&#269;+08)</div>
+  </div>
+  <canvas id="cv" width="860" height="460"></canvas>
+  <div class="ctrls">
+    <button id="btnPlay" class="act">Pause</button>
+    <button id="btnReset">Replay</button>
+    <button id="btnNow">Go to Current Data</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <button id="btnMode" class="act">Model: EE5D (PBHs + Gas)</button>
+  </div>
+</div>
+<script>
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const btnPlay = document.getElementById("btnPlay"), btnReset = document.getElementById("btnReset"), btnNow = document.getElementById("btnNow");
+const scrub = document.getElementById("scrub"), btnMode = document.getElementById("btnMode");
+
+let playing = true, baryOnly = false, tProg = 0.0, lastTs = null;
+function rng(seed){ return function(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+function makeClump(n, rMax, seed){
+  const r = rng(seed), pts = [];
+  for(let i=0;i<n;i++){
+    const a = r()*Math.PI*2, d = Math.pow(r(), 0.7)*rMax;
+    pts.push({dx: Math.cos(a)*d, dy: Math.sin(a)*d, s: 1.4+r()*1.8});
+  }
+  return pts;
+}
+const pbhSE = makeClump(170, 74, 11), pbhNW = makeClump(170, 74, 22);
+const gasSE = makeClump(130, 62, 33), gasNW = makeClump(130, 62, 44);
+
+// Merger axis unit vector matching Bradač+08 SE (-287,-186) -> NW (+144,+63)
+const CX = 430, CY = 230, ANG = Math.atan2(249, 431);
+const UX = Math.cos(ANG), UY = Math.sin(ANG), PX = -UY, PY = UX;
+
+function easeOut(x){ return 1 - Math.pow(1 - x, 2.2); }
+
+function drawContours(x, y, rx, ry, col){
+  ctx.save(); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2;
+  for(let k=1; k<=3; k++){
+    ctx.globalAlpha = 0.45 - k*0.09;
+    ctx.beginPath(); ctx.ellipse(x, y, rx*k*0.55, ry*k*0.55, -ANG, 0, Math.PI*2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawStar(x, y, r, col){
+  ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  for(let i=0;i<10;i++){
+    const rad = (i%2===0)?r:r*0.45, a = i*Math.PI/5 - Math.PI/2;
+    if(i===0) ctx.moveTo(x+Math.cos(a)*rad, y+Math.sin(a)*rad);
+    else ctx.lineTo(x+Math.cos(a)*rad, y+Math.sin(a)*rad);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+}
+
+function render(){
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // Subtle grid
+  ctx.strokeStyle = "#131c31"; ctx.lineWidth = 1;
+  for(let x=0;x<cv.width;x+=43){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,cv.height); ctx.stroke(); }
+  for(let y=0;y<cv.height;y+=43){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(cv.width,y); ctx.stroke(); }
+
+  // Timeline: 0->0.40 approach, 0.40->0.78 post-collision to snapshot, 0.78->1.0 hold snapshot
+  const p = tProg, pHit = 0.50;
+  let s_se, s_nw, g_se, g_nw, shockAlpha = 0.0;
+  if(p < pHit){
+    const u = p / pHit;
+    s_se = 220 * (1 - u); s_nw = -220 * (1 - u);
+    g_se = s_se; g_nw = s_nw;
+  } else {
+    const f = (p - pHit) / (1 - pHit), ef = easeOut(f);
+    s_se = -180 * f; s_nw = 120 * f;
+    g_se = -18 * Math.sin(ef * Math.PI) * (1 - 0.6 * ef);
+    g_nw =  18 * Math.sin(ef * Math.PI) * (1 - 0.6 * ef);
+    shockAlpha = Math.max(0, 1.0 - (p - pHit) / 0.35);
+  }
+  const x_se = CX + s_se*UX, y_se = CY - s_se*UY;
+  const x_nw = CX + s_nw*UX, y_nw = CY - s_nw*UY;
+  const gx_se = CX + g_se*UX, gy_se = CY - g_se*UY;
+  const gx_nw = CX + g_nw*UX, gy_nw = CY - g_nw*UY;
+
+  // Lensing contours (PBHs+Gas vs Baryons Only)
+  if(!baryOnly){
+    drawContours(x_se, y_se, 86, 78, "#38bdf8");
+    drawContours(x_nw, y_nw, 86, 78, "#38bdf8");
+  } else {
+    drawContours(CX, CY, 70, 70, "#f87171");
+  }
+
+  // Draw PBH halos
+  if(!baryOnly){
+    ctx.fillStyle = "rgba(56,189,248,0.45)";
+    for(const pt of pbhSE){ ctx.beginPath(); ctx.arc(x_se+pt.dx, y_se+pt.dy, pt.s, 0, Math.PI*2); ctx.fill(); }
+    for(const pt of pbhNW){ ctx.beginPath(); ctx.arc(x_nw+pt.dx, y_nw+pt.dy, pt.s, 0, Math.PI*2); ctx.fill(); }
+  }
+
+  // Draw central gas glow & plasma particles
+  if(p >= pHit){
+    const grad = ctx.createRadialGradient(CX, CY, 6, CX, CY, 85);
+    grad.addColorStop(0, "rgba(251,146,60,0.68)");
+    grad.addColorStop(0.5, "rgba(239,68,68,0.28)");
+    grad.addColorStop(1, "rgba(239,68,68,0)");
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(CX, CY, 85, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle = (p >= pHit) ? "rgba(248,113,113,0.65)" : "rgba(251,146,60,0.55)";
+  const spread = (p >= pHit) ? 0.72 : 1.0;
+  for(const pt of gasSE){ ctx.beginPath(); ctx.arc(gx_se+pt.dx*spread, gy_se+pt.dy*spread, pt.s, 0, Math.PI*2); ctx.fill(); }
+  for(const pt of gasNW){ ctx.beginPath(); ctx.arc(gx_nw+pt.dx*spread, gy_nw+pt.dy*spread, pt.s, 0, Math.PI*2); ctx.fill(); }
+
+  // Shock Front flash across collision plane
+  if(shockAlpha > 0.02){
+    ctx.save();
+    ctx.strokeStyle = `rgba(253,224,71,${shockAlpha.toFixed(2)})`;
+    ctx.lineWidth = 3.2; ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(CX - PX*115, CY + PY*115);
+    ctx.lineTo(CX + PX*115, CY - PY*115);
+    ctx.stroke();
+    ctx.fillStyle = `rgba(253,224,71,${shockAlpha.toFixed(2)})`;
+    ctx.font = "bold 12px system-ui,sans-serif";
+    ctx.fillText("Shock Front (~4,500 km/s)", CX + 14, CY - 92);
+    ctx.restore();
+  }
+
+  // BCG stars
+  drawStar(x_se, y_se, 8.5, "#38bdf8");
+  drawStar(x_nw, y_nw, 8.5, "#38bdf8");
+
+  // Labels at snapshot / post-hit
+  ctx.font = "bold 12px system-ui,sans-serif";
+  ctx.fillStyle = "#e0f2fe";
+  ctx.fillText("SE BCG1" + (baryOnly ? "" : " + PBHs"), x_se - 46, y_se + 24);
+  ctx.fillText("NW BCG3" + (baryOnly ? "" : " + PBHs"), x_nw - 44, y_nw - 16);
+
+  if(p >= pHit){
+    ctx.fillStyle = "#fecaca";
+    ctx.fillText("Stalled Central Gas (0.55×10¹⁴ M_sun)", CX - 108, CY + 82);
+  }
+  if(tProg >= 0.92){
+    ctx.save(); ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.2; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(x_se, y_se); ctx.lineTo(x_nw, y_nw); ctx.stroke();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px system-ui,sans-serif";
+    ctx.fillText("BCG Separation: 504.1 kpc", CX - 82, CY - 98);
+    ctx.restore();
+  }
+
+  // Status pill top-left
+  ctx.fillStyle = "rgba(15,23,42,0.88)"; ctx.strokeStyle = baryOnly ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(14, 14, 305, 58, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = baryOnly ? "#fca5a5" : "#bae6fd"; ctx.font = "bold 12px system-ui,sans-serif";
+  ctx.fillText(baryOnly ? "Baryons Only (No PBHs): FAILS" : "EE5D Pure-GR PBHs + Gas: PASS", 26, 34);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "11px system-ui,sans-serif";
+  ctx.fillText(baryOnly ? "Single central lensing peak; ~10x short at 300 kpc" : "f_PBH = 90.3% | pbh chi2 = 0.00 | 2 outer lensing peaks", 26, 54);
+
+  // Legend bottom-right
+  ctx.fillStyle = "rgba(15,23,42,0.85)"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.roundRect(cv.width - 245, cv.height - 64, 231, 50, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(cv.width - 228, cv.height - 46, 5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "11px system-ui,sans-serif";
+  ctx.fillText("BCGs + Pure-GR PBH Halos (~90%)", cv.width - 216, cv.height - 42);
+  ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(cv.width - 228, cv.height - 27, 5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillText("Shocked X-Ray Gas Peak (~9%)", cv.width - 216, cv.height - 23);
+}
+
+function tick(ts){
+  if(lastTs === null) lastTs = ts;
+  const dt = (ts - lastTs) / 1000.0; lastTs = ts;
+  if(playing){
+    tProg += dt / 8.5;
+    if(tProg > 1.0) tProg = 0.0;
+    scrub.value = Math.round(tProg * 1000);
+    btnNow.className = (tProg > 0.99) ? "act" : "";
+  }
+  render();
+  requestAnimationFrame(tick);
+}
+
+btnPlay.onclick = () => {
+  playing = !playing;
+  if(playing && tProg >= 0.999) tProg = 0.0;
+  btnPlay.textContent = playing ? "Pause" : "Play";
+  btnPlay.className = playing ? "act" : "";
+  btnNow.className = "";
+};
+btnReset.onclick = () => { tProg = 0.0; playing = true; btnPlay.textContent = "Pause"; btnPlay.className = "act"; btnNow.className = ""; };
+btnNow.onclick = () => { tProg = 1.0; playing = false; scrub.value = 1000; btnPlay.textContent = "Play"; btnPlay.className = ""; btnNow.className = "act"; };
+scrub.oninput = () => { tProg = scrub.value / 1000.0; playing = false; btnPlay.textContent = "Play"; btnPlay.className = ""; btnNow.className = (tProg > 0.99) ? "act" : ""; };
+btnMode.onclick = () => {
+  baryOnly = !baryOnly;
+  btnMode.textContent = baryOnly ? "Model: Baryons Only (No PBHs)" : "Model: EE5D (PBHs + Gas)";
+  btnMode.className = baryOnly ? "warn" : "act";
+};
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#070b14;color:#e2e8f0;display:flex;justify-content:center;padding:10px}
+.card{width:100%;max-width:880px;background:#0e1527;border:1px solid #1e293b;border-radius:12px;padding:14px}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ttl{font-size:15px;font-weight:700;color:#f8fafc}.sub{font-size:12px;color:#94a3b8}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:5px 11px;font-size:12px;cursor:pointer;font-weight:600}
+button:hover{background:#334155}button.act{background:#0284c7;border-color:#38bdf8;color:#fff}button.warn{background:#b91c1c;border-color:#f87171;color:#fff}
+input[type=range]{flex:1;min-width:130px;accent-color:#38bdf8}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#070b14;border:1px solid #1e293b}
+</style></head><body><div class="card"><div class="hdr"><div>
+<div class="ttl" id="hdrTtl"></div><div class="sub" id="hdrSub"></div></div>
+<div style="font-size:11px;color:#38bdf8;font-weight:600" id="hdrTag"></div></div>
+<canvas id="cv" width="860" height="460"></canvas><div class="ctrls">
+<button id="btnPlay" class="act">Pause</button><button id="btnReset">Replay</button><button id="btnNow">Go to Current Data</button>
+<input id="scrub" type="range" min="0" max="1000" value="0"><button id="btnMode" class="act">Model: EE5D (PBHs + Gas)</button>
+</div></div><script>
+fetch("./sausage_data.json").then(r=>r.json()).then(D=>{;const  cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+document.getElementById("hdrTtl").textContent=`Sausage Cluster (CIZA J2242.8+5301, z = ${D.z}) \u2014 Twin Radio Shock Arcs`;
+document.getElementById("hdrSub").textContent=`Pure-GR PBHs (~${D.fpbh}%) pass cleanly through; X-ray gas (~${D.fgas}%) stretches N\u2013S while launching a ${D.lls} Mpc Sausage shock arc`;
+document.getElementById("hdrTag").textContent=`EE5D v19 (Path 2 k=0 Maxwell+Weyl | Jee+15 / Chandra ${D.exp_ks} ks)`;
+const btnPlay=document.getElementById("btnPlay"), btnReset=document.getElementById("btnReset"), btnNow=document.getElementById("btnNow"), scrub=document.getElementById("scrub"), btnMode=document.getElementById("btnMode");
+let playing=true, baryOnly=false, tProg=0, lastTs=null;
+const CX=430, CY=230, SC=0.14, toPx=p=>({x:CX+p[0]*SC, y:CY-p[1]*SC});
+const PN=toPx(D.N), PS=toPx(D.S), PXPK=toPx(D.X);
+const DF=Math.hypot(PN.x-CX,PN.y-CY), ANG=Math.atan2(PN.y-PS.y, PN.x-PS.x), UX=Math.cos(ANG), UY=Math.sin(ANG), NX=-UY, NY=UX;
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0; return s/4294967296;};}
+function clump(n,rM,seed){const r=rng(seed),a=[];for(let i=0;i<n;i++){const t=r()*Math.PI*2,d=Math.pow(r(),0.75)*rM;a.push({dx:Math.cos(t)*d,dy:Math.sin(t)*d,s:1.2+r()*1.6,l:r()});}return a;}
+const pbhN=clump(170,50,11), pbhS=clump(165,48,22), gasN=clump(125,38,33), gasS=clump(125,38,44);
+function easeOut(x){return 1-Math.pow(1-x,2.0);}
+function contours(x,y,rx,ry,col){ctx.save();ctx.strokeStyle=col;ctx.setLineDash([5,4]);ctx.lineWidth=1.2;for(let k=1;k<=3;k++){ctx.globalAlpha=0.45-k*0.09;ctx.beginPath();ctx.ellipse(x,y,rx*k*0.54,ry*k*0.54,ANG,0,Math.PI*2);ctx.stroke();}ctx.restore();}
+function star(x,y,r,col){ctx.save();ctx.fillStyle=col;ctx.strokeStyle="#fff";ctx.lineWidth=1.2;ctx.beginPath();for(let i=0;i<10;i++){const rd=(i%2===0)?r:r*0.44,a=i*Math.PI/5-Math.PI/2;i===0?ctx.moveTo(x+Math.cos(a)*rd,y+Math.sin(a)*rd):ctx.lineTo(x+Math.cos(a)*rd,y+Math.sin(a)*rd);}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
+function box(x,y,w,h,fill,strk,lw){ctx.fillStyle=fill;ctx.strokeStyle=strk;ctx.lineWidth=lw;ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h);}
+function render(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.strokeStyle="#131c31"; ctx.lineWidth=1;
+  for(let x=0;x<cv.width;x+=43){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
+  for(let y=0;y<cv.height;y+=43){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+  const p=tProg, pHit=0.42;
+  let sN, sS, gxN, gyN, gxS, gyS, post=0;
+  if(p<pHit){
+    const u=p/pHit; sN=-175*(1-u); sS=175*(1-u);
+    gxN=CX+sN*UX; gyN=CY+sN*UY; gxS=CX+sS*UX; gyS=CY+sS*UY;
+  } else {
+    const f=(p-pHit)/(1-pHit), ef=easeOut(f); post=f;
+    sN=DF*f; sS=-DF*f;
+    gxN=CX+UX*26*ef; gyN=CY+UY*26*ef; gxS=CX+(PXPK.x-CX)*ef-UX*20*ef; gyS=CY+(PXPK.y-CY)*ef-UY*20*ef;
+  }
+  const xN=CX+sN*UX, yN=CY+sN*UY, xS=CX+sS*UX, yS=CY+sS*UY;
+  if(!baryOnly){contours(xN,yN,62,54,"#38bdf8"); contours(xS,yS,60,52,"#38bdf8");}
+  else{contours(0.5*(gxN+gxS), 0.5*(gyN+gyS), 56, 76, "#f87171");}
+  if(!baryOnly){
+    ctx.fillStyle="rgba(56,189,248,0.46)";
+    for(const q of pbhN){ctx.beginPath();ctx.arc(xN+q.dx,yN+q.dy,q.s,0,Math.PI*2);ctx.fill();}
+    for(const q of pbhS){ctx.beginPath();ctx.arc(xS+q.dx,yS+q.dy,q.s,0,Math.PI*2);ctx.fill();}
+  }
+  if(p>=pHit){
+    const gxC=0.5*(gxN+gxS), gyC=0.5*(gyN+gyS), g=ctx.createRadialGradient(gxC,gyC,6,gxC,gyC,82);
+    g.addColorStop(0,"rgba(251,146,60,0.72)"); g.addColorStop(0.5,"rgba(239,68,68,0.32)"); g.addColorStop(1,"rgba(239,68,68,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(gxC,gyC,82,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle=(p>=pHit)?"rgba(251,146,60,0.68)":"rgba(251,146,60,0.55)";
+  const sp=(p>=pHit)?0.78:1.0;
+  for(const q of gasN){ctx.beginPath();ctx.arc(gxN+q.dx*sp,gyN+q.dy*sp,q.s,0,Math.PI*2);ctx.fill();}
+  for(const q of gasS){ctx.beginPath();ctx.arc(gxS+q.dx*sp,gyS+q.dy*sp,q.s,0,Math.PI*2);ctx.fill();}
+  if(post>0.03){
+    const rN=162*post, rS=152*post, al=Math.min(1,post*1.4);
+    ctx.save();
+    // Iconic 2 Mpc Sausage Radio Arc (North)
+    ctx.shadowColor="#facc15"; ctx.shadowBlur=14;
+    ctx.strokeStyle=`rgba(253,224,71,${(0.95*al).toFixed(2)})`; ctx.lineWidth=7.5;
+    ctx.beginPath(); ctx.arc(CX,CY+10,rN,ANG-0.78,ANG+0.78); ctx.stroke();
+    ctx.shadowBlur=0; ctx.strokeStyle=`rgba(254,249,195,${(0.9*al).toFixed(2)})`; ctx.lineWidth=2.2;
+    ctx.beginPath(); ctx.arc(CX,CY+10,rN,ANG-0.76,ANG+0.76); ctx.stroke();
+    // South Counter-Relic
+    ctx.strokeStyle=`rgba(251,191,36,${(0.75*al).toFixed(2)})`; ctx.lineWidth=4.5; ctx.setLineDash([10,5]);
+    ctx.beginPath(); ctx.arc(CX,CY-8,rS,ANG+Math.PI-0.62,ANG+Math.PI+0.62); ctx.stroke();
+    if(p>0.82){
+      ctx.fillStyle="#fde047"; ctx.font="bold 12px system-ui,sans-serif";
+      ctx.fillText(`North "Sausage" Relic (${D.lls} Mpc, M=${D.mrn})`, CX+125, CY-rN+18);
+      ctx.fillText("South Counter-Relic", CX-185, CY+rS+14);
+    }
+    ctx.restore();
+  }
+  star(xN,yN,8,"#38bdf8"); star(xS,yS,8,"#38bdf8");
+  ctx.font="bold 12px system-ui,sans-serif"; ctx.fillStyle="#e0f2fe";
+  ctx.fillText("North Subcluster"+(baryOnly?"":" + PBHs"),xN+14,yN+4);
+  ctx.fillText("South Subcluster"+(baryOnly?"":" + PBHs"),xS+14,yS+6);
+  if(p>=pHit+0.15){ctx.fillStyle="#fed7aa";ctx.fillText("Stretched N\u2013S X-Ray Gas",CX-178,CY+4);}
+  if(p>=0.92){
+    ctx.save();ctx.strokeStyle="#94a3b8";ctx.lineWidth=1.2;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(xS,yS);ctx.lineTo(xN,yN);ctx.stroke();
+    ctx.fillStyle="#f8fafc";ctx.font="bold 12px system-ui,sans-serif";ctx.fillText(`N\u2013S Separation: ${D.sep} kpc`,CX+20,CY+18);ctx.restore();
+  }
+  box(14,14,342,58,"rgba(15,23,42,0.88)",baryOnly?"#ef4444":"#38bdf8",1.2);
+  ctx.fillStyle=baryOnly?"#fca5a5":"#bae6fd";ctx.font="bold 12px system-ui,sans-serif";
+  ctx.fillText(baryOnly?"Baryons Only (No PBHs): FAILS":"EE5D Pure-GR PBHs + Gas: PASS",26,34);
+  ctx.fillStyle="#cbd5e1";ctx.font="11px system-ui,sans-serif";
+  ctx.fillText(baryOnly?`Central gas bar; ~7.7x short of ${D.mtot}e15 M_sun`:`f_PBH = ${D.fpbh}% | pbh chi2 = ${D.chi2.toFixed(2)} | 2 outer lensing peaks`,26,54);
+  box(cv.width-265,cv.height-64,251,50,"rgba(15,23,42,0.85)","#334155",1);
+  ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(cv.width-248,cv.height-46,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e2e8f0";ctx.font="11px system-ui,sans-serif";ctx.fillText(`Galaxies + Pure-GR PBH Halos (~${D.fpbh}%)`,cv.width-236,cv.height-42);
+  ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(cv.width-248,cv.height-27,5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#e2e8f0";ctx.fillText(`Radio Sausage Relics + X-Ray Gas (~${D.fgas}%)`,cv.width-236,cv.height-23);
+}
+function tick(ts){if(lastTs===null)lastTs=ts;const dt=(ts-lastTs)/1000;lastTs=ts;if(playing){tProg+=dt/8.5;if(tProg>1)tProg=0;scrub.value=Math.round(tProg*1000);btnNow.className=(tProg>0.99?"act":"");}render();requestAnimationFrame(tick);}
+btnPlay.onclick=()=>{playing=!playing;if(playing&&tProg>=0.999)tProg=0;btnPlay.textContent=playing?"Pause":"Play";btnPlay.className=playing?"act":"";btnNow.className="";};
+btnReset.onclick=()=>{tProg=0;playing=true;btnPlay.textContent="Pause";btnPlay.className="act";btnNow.className="";};
+btnNow.onclick=()=>{tProg=1;playing=false;scrub.value=1000;btnPlay.textContent="Play";btnPlay.className="";btnNow.className="act";};
+scrub.oninput=()=>{tProg=scrub.value/1000;playing=false;btnPlay.textContent="Play";btnPlay.className="";btnNow.className=(tProg>0.99?"act":"");};
+btnMode.onclick=()=>{baryOnly=!baryOnly;btnMode.textContent=baryOnly?"Model: Baryons Only (No PBHs)":"Model: EE5D (PBHs + Gas)";btnMode.className=baryOnly?"warn":"act";};
+requestAnimationFrame(tick);});</script></body></html>
