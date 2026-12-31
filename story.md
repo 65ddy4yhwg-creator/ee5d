@@ -1,4 +1,4 @@
-## Chapter 1: Why Did I Start This?
+## Chapter 1: The Initial Concept of EE5D
 *Tag: Origins | Graphic: ch1_clock | Summary: The naive question about the missing 95% and our 4D cosmic clock.*
 
 I am an engineer who likes solving complex puzzles and mysteries, rather than a cosmologist or astrophysicist.  There are also a few general rules that I have found to be generally applicable during my career; Miller's law of 7±2 where things (e.g. organisations, software, systems)  should be chunked  down to a maximum of 5 to 9 elements to keep them manageable, and the US army's KISS rule (Keep It Simple Stupid) where the simpler something is, the better.  I think that these rules should be applied more widely and are a good philosophy for life in general.
