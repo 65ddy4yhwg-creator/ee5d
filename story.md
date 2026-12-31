@@ -1,7 +1,7 @@
 ## Chapter 1: Why Did I Start This?
 *Tag: Origins | Graphic: ch1_clock | Summary: The naive question about the missing 95% and our 4D cosmic clock.*
 
-I am an academic astrophysicist. I am someone who looked at the standard picture of the universe and felt that something didn't quite add up. Modern cosmology tells us that 95% of everything in existence is invisible — 68% "dark energy" pushing space apart at an accelerating rate, and 27% "dark matter" holding galaxies together — yet after decades of searching, nobody has ever detected a single particle of either one in a laboratory.
+I am an not academic astrophysicist. I am someone who looked at the standard picture of the universe and felt that something didn't quite add up. Modern cosmology tells us that 95% of everything in existence is invisible — 68% "dark energy" pushing space apart at an accelerating rate, and 27% "dark matter" holding galaxies together — yet after decades of searching, nobody has ever detected a single particle of either one in a laboratory.
 
 So I asked myself a naive, stubborn question: What if the missing 95% isn't exotic stuff hiding in the dark at all? What if it's a side effect of geometry — specifically, what if our 4D universe (3D space + time) is a slice inside a 5D spacetime, and the way clocks tick and light travels across cosmic scales naturally looks like acceleration without any dark energy?
 
