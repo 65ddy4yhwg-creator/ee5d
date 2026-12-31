@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.55}
+.card{background:#0d1424;border:1px solid #24324a;border-radius:12px;padding:16px 18px;max-width:960px;margin:0 auto}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ttl{font-size:18px;font-weight:700;color:#fff}.sub{font-size:13px;color:#94a3b8;margin-top:2px}
+.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:#38bdf8;color:#fff}
+.ch{border:1px solid #1e293b;border-radius:10px;margin-bottom:10px;background:#0a101d;overflow:hidden}
+.ch-btn{width:100%;background:none;border:0;color:#f8fafc;padding:12px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch-btn:hover{background:#111b30}
+.ch-left{display:flex;flex-direction:column;gap:3px}
+.ch-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:#0c223d;color:#7dd3fc;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:11.5px;font-weight:600}
+.ch-t{font-size:15.5px;font-weight:700;color:#fff}
+.ch-s{font-size:13px;color:#94a3b8}
+.chev{font-size:14px;color:#38bdf8;font-weight:700;flex:none}
+.ch-body{display:none;padding:0 16px 14px;border-top:1px solid #1e293b;color:#e2e8f0}
+.ch.open .ch-body{display:block}
+.ch-body p{margin:11px 0 0}
+</style></head><body><div class="card">
+<div class="hdr"><div><div class="ttl">The EE5D Story — Chapter by Chapter</div><div class="sub">From a napkin question to v18 on Zenodo and Path 2 in the lab</div></div>
+<button class="btn" id="togAll">Expand All Chapters</button></div>
+<div id="list"></div></div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch("./story_data.json",{cache:"no-store"}).then(r=>r.json()).then(chs=>{
+  const list=document.getElementById("list");
+  list.innerHTML=chs.map((c,i)=>`<div class="ch ${i===0?"open":""}" id="ch-${c.num}">
+    <button class="ch-btn" data-id="${c.num}"><div class="ch-left"><div class="ch-top"><span class="tag">${esc(c.tag)}</span><span class="ch-t">${esc(c.title)}</span></div><div class="ch-s">${esc(c.summary)}</div></div><span class="chev">${i===0?"▾":"▸"}</span></button>
+    <div class="ch-body">${c.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>`).join("");
+  list.querySelectorAll(".ch-btn").forEach(b=>b.onclick=()=>{
+    const box=document.getElementById("ch-"+b.dataset.id),op=box.classList.toggle("open");
+    b.querySelector(".chev").textContent=op?"▾":"▸";
+  });
+  let allOpen=false;
+  document.getElementById("togAll").onclick=e=>{
+    allOpen=!allOpen;
+    list.querySelectorAll(".ch").forEach(x=>{x.classList.toggle("open",allOpen);x.querySelector(".chev").textContent=allOpen?"▾":"▸";});
+    e.target.textContent=allOpen?"Collapse All Chapters":"Expand All Chapters";
+  };
+});
+</script></body></html>
