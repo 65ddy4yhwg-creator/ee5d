@@ -43,14 +43,16 @@ function imgMeta(rawAlt){
   const pct=m[2]?Math.min(60,Math.max(20,parseInt(m[2],10))):33;
   return{cls:side,st:` style="width:${pct}%"`,cap:(m[3]||"").trim()};
 }
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
 function renderBody(paras){
   return paras.map(p=>{
     const lines=p.split(/\n/),out=[];let buf=[];
-    const fl=()=>{if(buf.length){out.push(`<p>${esc(buf.join("\n"))}</p>`);buf=[];}};
+    const fl=()=>{if(buf.length){out.push(`<p>${fmt(buf.join("\n"))}</p>`);buf=[];}};
     for(const ln of lines){
-      const s=ln.trim(),m=s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/),im=s.match(/^<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*\/?>$/i);
+      const s=ln.trim(),m=s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/),im=s.match(/^<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*\/?>$/i),hm=s.match(/^###\s+(.+)$/);
       if(m){fl();const raw=m[2].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw),meta=imgMeta(m[1]);out.push(`<div class="gfx${meta.cls}"${meta.st}><img src="${esc(src)}" alt="${esc(meta.cap)}">${meta.cap?`<div class="cap">${esc(meta.cap)}</div>`:""}</div>`);}
       else if(im){fl();const raw=im[1].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);const am=s.match(/\balt=["']([^"']*)["']/i),meta=imgMeta(am?am[1]:"");out.push(`<div class="gfx${meta.cls}"${meta.st}><img src="${esc(src)}" alt="${esc(meta.cap)}">${meta.cap?`<div class="cap">${esc(meta.cap)}</div>`:""}</div>`);}
+      else if(hm){fl();out.push(`<h3>${fmt(hm[1])}</h3>`);}
       else buf.push(ln);
     }
     fl();return out.join("");
