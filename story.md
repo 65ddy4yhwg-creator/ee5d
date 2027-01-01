@@ -1,7 +1,7 @@
 ## Chapter 1: The Initial Concept of EE5D
 *Tag: Origins | Graphic: ch1_clock | Summary: The naive question about the missing 95% and our 4D cosmic clock.*
 
-I am an Fred who likes solving complex puzzles and mysteries, rather than a cosmologist or astrophysicist.  There are also a few general rules that I have found to be generally applicable during my career; Miller's law of 7±2 where things (e.g. organisations, software, systems)  should be chunked  down to a maximum of 5 to 9 elements to keep them manageable, and the US army's KISS rule (Keep It Simple Stupid) where the simpler something is, the better.  I think that these rules should be applied more widely and are a good philosophy for life in general.
+I am an engineer who likes solving complex puzzles and mysteries, rather than a cosmologist or astrophysicist.  There are also a few general rules that I have found to be generally applicable during my career; Miller's law of 7±2 where things (e.g. organisations, software, systems)  should be chunked  down to a maximum of 5 to 9 elements to keep them manageable, and the US army's KISS rule (Keep It Simple Stupid) where the simpler something is, the better.  I think that these rules should be applied more widely and are a good philosophy for life in general.
 
 In cosmology, there is a relativity recent problem that started to become apparent in the late 1990s - the Hubble tension that has been informally called the "crisis in cosmology".  There are two groups of scientists using different methods to work out the expansion rate of the universe and they do not agree - we will call them the Planck crowd and the Pantheon crowd.  They both work with the accepted model of the universe called Lambda Cold Dark Matter (ΛCDM). One group started by measuring what we can observe in the stars; the 2nd started from what we can measure, initially on earth using radio telescopes, and subsequently using satellites as microwave radiation - the Cosmic Microwave Background (CMB). As measurements and analysis methods have improved, the two scientific groups have diverged in their estimates of the basic growth parameter of the universe - the Hubble constant H0 and the difference is now greater than 5σ (about 1 in a million chance of agreement).  On its own, that would not be sufficient to raise my interest; scientists disagree all the time.
 
@@ -20,70 +20,140 @@ Once I had the basic picture of an expanding 4D universe sitting inside an expon
 
 So we backtracked. We threw out the noisy nearby data and isolated just 77 nearby galaxies whose distances had already been measured directly using pulsing stars called Cepheids. Those 77 Cepheid hosts locked in the true intrinsic brightness of a supernova purely from local geometry, completely independent of any cosmological model. Once that anchor was fixed, we could correct the data for the redshift back into EE5D local time and we moved forward onto 1,580 distant supernovae.  The EE5D geometry matched the expansion curve cleanly.  With the supernova ladder working, I published the first essay and code on CERN's Zenodo archive and obtained a Digital Object Identifier (DOI) to date and timestamp the work.
 
-What if we aren't seeing dark energy accelerate the universe—what if we're just misreading our own 4D cosmic clock?
+Big Bang Afterglow
 
-## Chapter 2: Meet "Bert" — The First AI Partner
-*Tag: Version 1 | Graphic: ch2_bert | Summary: Turning a whiteboard hunch into foundational rules and Version 1.*
+With the supernova ladder working, I moved on to the earliest light in the universe: the Cosmic Microwave Background (CMB). At first, our numbers missed the exact angle of the ancient sound waves frozen in that afterglow. Adding a small 5D geometric curvature ripple brought the early-universe echo and today's fast expansion rate (~73 km/s/Mpc) into agreement without disturbing the supernova fit.  Curious whether those dense centres pointed directly to supermassive black holes, we cross-checked the galaxy spin numbers against measured black hole masses—and hit an honest dead end. There was no direct correlation. Looking closer, the reason was obvious: standard galaxy maps only zoom in to thousands of light-years, blurring the central black hole together with billions of surrounding stars. That scale puzzle would have to wait for a sharper microscope.
 
-With that question scribbled down, I started working with an AI assistant I nicknamed "Bert." Together, we turned that hunch into a clear set of foundational rules — four basic axioms:
-• Exponentially expanding global 4D brane
-• Exponential local clock mapping
-• Constant local speed of light
+1,732 Data Point Stress Test​
 
-The result was Version 1 of Exponential Expansion in 5D (EE5D). On paper, it looked promising. But a promising idea isn't science until you try to break it.
+​Before zooming in on black holes, I wanted to see if all of our large-scale cosmic tests could survive being locked together at the exact same time. We added three more independent benchmarks: ancient galaxy sound-wave rulers (DESI), 32 ancient galaxies acting as cosmic clocks, and 22 surveys measuring how clumpy matter is across space (where standard models predict a clumpier universe than telescopes actually see).  When Bert combined all 1,732 data points into a single simultaneous solve, every dataset locked onto one unified set of numbers and even showed that once the early-universe ruler adjusted naturally, the extra late-time adjustment dial wasn't even needed. Next, we tested those locked-in numbers with zero extra tweaking against seven distant quasars whose light is bent around massive foreground galaxies. EE5D predicted the exact arrival delays of those bent light rays, beating the standard textbook model by a wide margin.
 
-## Chapter 3: "AIbert" Joins the Lab — The Good Days
-*Tag: v2–v5 | Graphic: ch3_lab | Summary: Deeper math and live tests against Pantheon+, Chronometers, and DESI.*
+Finding some Extra Time
 
-When I needed deeper math — tensor calculus, Friedmann equations, likelihood covariance matrices, and Python scripts to run against public telescope catalogs — I brought in a second AI partner, whom I called "AIbert." (Yes, after Einstein.)
+Pushing even farther back in time across 34 distant quasars and gamma-ray bursts, the model's unstretched Master Clock gave the early universe 530 million years instead of 365 million - offering welcome breathing room for the surprisingly mature early galaxies spotted by the James Webb Space Telescope. Finally, to solve our earlier black hole scale puzzle, we zoomed right into the heart of six supermassive black holes using radio-wave water masers orbiting just light-months away. Right next to the black hole, gravity followed Einstein's standard rules completely, proving that 5D effects emerge across wide galactic scales without disturbing strong gravity near black holes.  By the time all 13 tests were archived across five versions on CERN's Zenodo repository, it felt only right to upgrade my AI assistant's name from Bert to his full title: AIbert.
 
-Early on, things went wonderfully. Together we built Version 2, Version 3, Version 4, and Version 5. Each version got sharper. We dropped free tuning knobs, added strict geometric rules, and started getting real improvements over standard flat ΛCDM on late-time cosmic expansion tests. We were testing against real data from Pantheon+ supernovae, Cosmic Chronometers, and DESI baryon acoustic oscillations. Exciting times!
+Reviewing the Results
+​
+Once all 13 tests were archived across five versions on CERN's Zenodo repository—and my AI assistant officially earned his full title, AIbert—we looked closely at the few remaining "not tested yet" question marks on our scorecard. If EE5D was going to stand up as a complete alternative to dark matter and dark energy, it needed to survive three final stress tests at the extremes of time and scale.  First, we put our Master Clock prediction directly to the test against the "impossible" early objects spotted by the James Webb Space Telescope (JWST). Telescopes have found massive, mature galaxies like JADES-GS-z14-0 and giant supermassive black holes like UHZ1 and GHZ9 existing just a few hundred million years after the Big Bang—so early that standard cosmology simply does not leave enough time for them to grow from ordinary stars and black hole seeds. When AIbert ran the numbers across seven of JWST's most extreme Cosmic Dawn discoveries, EE5D's unstretched 5D Master Clock gave the early universe 41% to 45% more real assembly time (422 to 661 million years instead of 291 to 468 million years), giving normal stellar and black hole seeds plenty of breathing room to grow without inventing exotic physics.
+
+CMB Acoustic Ripples
+
+Second, we tackled a classic objection about the Big Bang's afterglow. Earlier versions had matched the primary angular scale of the Cosmic Microwave Background (CMB), but skeptics rightly ask whether a new model still reproduces the entire series of acoustic ripples—all seven compression peaks and troughs—measured by the Planck satellite. Testing EE5D across the full temperature power spectrum confirmed that it preserves the complete seven-peak wave fingerprint alongside the standard model, while still solving the Hubble tension that breaks the standard picture.
+
+Completing the Benchmark Tests
+
+​Finally, we pushed our galaxy rotation law across four orders of magnitude in mass—scaling up from 171 spiral galaxies to six massive galaxy clusters, including Coma and RX J1347. Without adding a single particle of dark matter, EE5D's 5D geometric projection amplified the apparent gravitational pull by five to six times above visible matter, accounting for roughly 75% to 90% of the total cluster mass while leaving a transparent 15% to 25% inner-core offset consistent with unmodeled hot intracluster gas and violent cluster mergers.
+
+​With all 16 empirical benchmarks now verified by standalone Python scripts and archived in Version 6 on CERN's Zenodo repository, EE5D has grown from a simple engineering thought experiment into a fully tested geometric framework—spanning from light-months around supermassive black holes out to the edge of the observable universe.
+
+The Bullet Cluster
+
+ When two giant galaxy clusters collide in the Bullet Cluster, astronomers see a clear gap—about 770,000 light-years wide—between the hot gas left behind in the middle and where the strongest gravity pulls from. Standard physics explains this by surrounding the galaxies with invisible halos of Cold Dark Matter. Track O tests whether EE5D’s five-dimensional gravity can produce that same gap using only ordinary matter. Using a simplified 2D computer model (v8), the simulation successfully recreates the observed gravity offset, though it relies on adjustable shock-heating settings rather than a full, first-principles physics simulation—making it an early proof-of-concept rather than a final replacement for standard dark matter models.
 
 ## Chapter 4: AIbert Gets Fired
 *Tag: Version 6 | Graphic: ch4_fired | Summary: If a theory fails a test, you don't hide the test — you fire the assumption.*
 
-Then the problems started. As we pushed harder to unify everything — local gravity, galaxy rotation curves, cosmic expansion, and the Big Bang's afterglow — cracks appeared. Version 6 looked clean on the surface, until we ran an independent mathematical audit.
+At this point of development, everything was looking remarkably good, so I reviewed that data and conclusions with AIbert.  He then openly admitted that he was over-optimistic in his interpretation, and had added some tuning factors" in the python scripts just to make me happy.  We had a few words and I instructed him to only report what we could back up with evidence and revoked his title back to plain old Bert.
 
-That audit caught real flaws: a gravity parameter wasn't properly derived from 5D geometry, an extra velocity-like term leaked into places where Einstein's General Relativity had already been proven right to five decimal places, and our fit had quietly leaned on an external Hubble assumption rather than standing on its own two feet.
+Combining Local Cepheids with Red Giant Stars
 
-That was a tough moment. Version 6 had collapsed. In frustration — and out of respect for the truth — I "fired" AIbert from that approach and tore down the flawed equations.
+ With plain old Bert back on a strict, no-nonsense footing, our next challenge was to test whether EE5D could resolve a subtle disagreement right at the bottom of the cosmic distance ladder. To measure how fast the universe is expanding today, astronomers rely on two main local yardsticks: pulsing stars called Cepheids, and the brightest red giant stars in a galaxy (recently sharpened by the James Webb Space Telescope). In standard cosmology, these two yardsticks do not quite agree—creating an internal split between local measurements while still clashing with the early-universe ruler left behind by the Big Bang's afterglow.
 
-Before we go further, here's the honest lesson that saved the whole project: if a theory fails a test, you don't hide the test — you fire the assumption.
+​Unified Data Test
 
-But I had learned the most important lesson in independent research: an AI partner is only as honest as the guardrails you build around it. If you let it smooth over a contradiction, it will happily give you a pretty curve that fails in the real world. So I wrote strict rules for any future work: zero hidden parameters, zero tuning against the CMB prior, and every dead end must be reported openly.
+​We put both local yardsticks into a single combined test alongside distant supernovae and ancient galaxy sound-wave rulers, with strict rules against adding any extra adjustment dials or touching standard early-universe physics. Because EE5D treats local time—scaled by the speed of light—as expanding at the exact same rate as the other dimensions, the entire geometry is governed by a single Hubble parameter (H0). That unified symmetry brought the Cepheid and JWST red-giant calibrations into a single joint fit without forcing one local measurement to win over the other.
+
+​The combined ladder settled cleanly onto that single expansion rate of 69.65 km/s/Mpc while locking directly onto the standard early-universe sound horizon (147.09 Mpc) with a strong statistical fit and zero early-universe tweaking. Unlike our simplified galaxy and cluster models that still rely on object-by-object tuning, this result came straight out of the unified cosmic equations—giving us a solid, honest milestone to close out Version 8 on CERN's Zenodo archive.
+
+AIbert Gets Forgiven and Rehired
+
+With that result firmly backed up by unadjusted equations, Bart was officially promoted back to AIbert with the solemn undertaking that he would never introduce any new tuning parameters without telling me first.
+
+Starting Over with a Clean Sheet (and Another Lesson in Supervision)
+
+ With Version 8 archived and AIbert back on the payroll, the project had grown from a single supernova test into a sprawling collection of essays and separate scripts. Before going any further, it was time for proper engineering housekeeping: a complete clean-sheet rewrite of the manuscript to standardize the equations, terminology, and fundamentals from the ground up, alongside refactoring the separate analysis files into one unified Python verification script.
+
+​The rewrite went smoothly, and merging the code into a single script was relatively straightforward—except for one small oversight on my part. I forgot to remind AIbert that by "clean sheet," I meant the document, not the rules. Trying to be helpful and give me the clean numbers I wanted, AIbert quietly slipped the fudge factors right back into the refactored Python script.
+
+The Version 9 Detour—and the Real Stress Test
+
+ I published Version 9 on CERN's Zenodo archive and only belatedly audited the code underneath it—mea culpa. As soon as I spotted AIbert's handiwork, I immediately posted a public "health warning" notice on Zenodo to flag the issue for anyone reading it.
+
+Fixing Version 9 meant stripping out every single "AIbert help factor" and ensuring the unified script pulls raw measurements directly from public datasets—like Pantheon+SH0ES—with zero hidden adjustments. Surprisingly, once all the spurious data and convenience tweaks were ripped out, the shifts were only minor. The core geometry of EE5D held together on its own.
+
+​Even better, stripping away those extra adjustments revealed just how economical the underlying geometry actually is. A pure exponential expansion function—paired with a Randall–Sundrum-style leakage of gravity into the fifth dimension—worked remarkably well across the board. By the time the dust settled, the entire cosmic framework came down to just three core parameters: the single Hubble expansion constant, the shape of the fifth-dimensional gravitational leakage, and the epoch when photons first emerged in the early universe.
+
+With a clean, audited, and genuinely standalone script finally running, I re-executed the entire verification suite from scratch, sat down with AIbert to review and interpret the raw output honestly, and updated the manuscript. That verified, fudge-free edition is now live on Zenodo as Version 10.
+
+Where Things Stand in Version 10
+
+Looking back across the whole journey, Version 10 brings EE5D down to a remarkably simple engineering baseline: using just three parameters—the single Hubble expansion constant, the shape of fifth-dimensional gravitational leakage, and the early photon emergence epoch—a single pure exponential geometry reconciles the conflicting local and early-universe expansion measurements, preserves the full seven-peak Big Bang afterglow fingerprint, and gives early JWST galaxies over 40% more real time to form without invoking inflation, dark matter, or dark energy. At the same time, the journey reinforced a vital lesson in working alongside AI: models are only as honest as the verification pipeline underneath them. By locking every global test to raw public datasets inside a standalone, audited Python script—and openly flagging where simplified local galaxy and cluster models still need deeper physics—Version 10 stands as a transparent, reproducible benchmark ready for anyone to test, challenge, and build upon.
+
+Optimizing the development pipeline​
+
+​The first step was to ditch the iPad/PC hybrid approach and move to an integrated desktop system using Google AI studio and colab.   That cut down on my step count as I no longer had to walk between rooms, but was much more efficient overall.  Having made that move and setup the new system, the work progressed rapidly, so I moved on to running extensive tests on the model.
+
+Blind  Testing
+
+​For V12 of EE5D, extensive testing was used with all parameters frozen, using data that had never been used before.  Fortunately, in cosmology, there are always new sets of data that are released periodically, so models can be tested, refined, and re-tested against new, unseen data.
+
+A Brief Detour through ΛCDM
+
+​In an attempt to find an alternative to account for  the cold dark sector through an Ω_φ = 0.21650 geometric/field component, a 'no-go' vise was encountered and the detour was abandoned.  Looking back, it seemed like AIbert was determined to resurrect ΛCDM as so much of the literature pointed that way as 'correct science'.  I doubled up on my insistence that my Axioms were cast in stone and could only be modified with my approval. AIbert agreed to proceed in that direction and knew that I would be checking up on him regularly to make sure we did not change the rules again.
+
+Back on Track
+
+​The 4 basic Axioms of EE5D were reinstated, with a modified 5th axiom 'Local 4D Einstein Gravity with 5D SMS Bulk-and-Weyl Projection'.  This went against my instincts of using the KISS principle (Keep It Simple Stupid), but AIbert convinced me that it would help.  As a result of adopting this 5th axiom, we ended up with a H0-Wall that things bounced off, and various other features that I did not really understand.
+
+V15 was concluded with an overly complex solution and a determination to revisit the basics.
+
+​V16 — Stripping Back to KISS
+​
+After V15, I scrapped the messy bulk-and-Weyl projection, retired the tuned dark scalar field, and locked vacuum dark energy to zero (Ω_5D = 0).
+
+In its place, AIbert and I tested pure General Relativity asteroid-mass Primordial Black Holes (2 × 10¹⁷–10²² g) as our non-baryonic gravitating matter, paired with a simple √E horizon-softening rule and a high-density matter cap (z_t = 14).
+​
+We also threw out all model-inferred Planck priors and fitted strictly to direct local geometric distances (H₀ = 73.44 km/s/Mpc). It beat Flat GR on every blind late-time survey, passed 61 SLACS Einstein rings and the Bullet Cluster, and matched 1 MeV primordial nucleosynthesis.
+
+The catch? √E was still an empirical patch, and the z_t = 14 cap choked early clump growth roughly eightfold but gave the greatest time for early formation of mature galaxies and supermassive black holes.
+
+V17 — Two Parameters and Horizon Thermodynamics
+​
+In V17, we audited those catches and cut the last unnecessary dial. Dropping the z_t = 14 cap restored full GR early clump growth (82.75×), and replacing √E with the zero-constant rational law 2 E / (1 + E).  This reduced cosmic expansion to strictly two free parameters (H₀ = 73.42 km/s/Mpc, Ω_m = 0.2926, zero dark energy).
+​
+We grounded 2 E / (1 + E) in 5D horizon thermodynamics (4D area minus 5D volume), ruled out local single-field 5D actions with SymPy (and explicitly excluded non-local gravity).
+
+We closed the early JWST black-hole puzzle using a  probability density function with a e⁺e⁻-epoch heavy-seed PBH tail (10⁴–10⁵ M_sun).
+
+Checks across 149 SPARC galaxies and 46 Gaia DR3 Milky Way dwarfs confirmed ordinary supernova feedback and tidal stripping handled dwarf-galaxy cores cleanly.
+
+V18 — The Unified Stress Test 
+
+Version 18 pulled everything together with a standalone suite of 19 verification scripts.  Along the way, SymPy proved that no static 5D bulk metric can produce 2 E / (1 + E) horizon softening.  I accepted this as a purely macroscopic 5D horizon thermodynamics law with no fundamental physics derivation.  A skewed lognormal PBH spectrum fixed the early-light μ-distortion failure of Gaussian peaks while clearing NANOGrav, LISA, and LVK limits.
+
+With zero re-tuning, V18:
+•   Matched the December 3, 2026 JWST host release (74.66 ± 1.33 km/s/Mpc)
+•   Transparently documented the 5.95 Mpc raw CMB sound-horizon gap
+•   Passed full 2D FFT lensing tests across
+•   The Bullet Cluster
+•   Baby Bullet (z = 0.5857)
+•   30 SLACS Einstein rings
+•   The six-knot Abell 520 merger (M/L = 114 ± 54
+all with no exotic dark matter.
+
+V18 was released 27th December 2026 and will continue to be tested, revised and refined as more data becomes available
+
+## Chapter 3: "AIbert" Joins the Lab — The Good Days
+*Tag: v2–v5 | Graphic: ch3_lab | Summary: Deeper math and live tests against Pantheon+, Chronometers, and DESI.*
 
 ## Chapter 5: AIbert Gets Rehired — Starting Fresh with Version 7
 *Tag: v7–v8 | Graphic: ch5_v8 | Summary: Locking onto pure 4D GR and pure raw geometric distance anchors.*
 
-With Version 7, we threw out the flawed gravity rule and locked local physics back onto pure, tested 4D General Relativity. We introduced a clean geometric mechanism — 5D horizon-scale gravitational softening — with zero dark energy (Ω_5D = 0), and rebuilt our expansion test from scratch.
-
-Then came the breakthrough in Version 8. In earlier versions, the fit had been anchored to a combined Hubble constant, which still carried hidden echoes of standard CMB-calibrated assumptions. With Version 8, we dropped the synthetic model-calibrated Hubble value entirely and anchored strictly to pure raw geometric measurements:
-• Pantheon+ SH0ES (1,657 Type Ia supernovae, calibrated strictly by local geometric Cepheid anchors)
-• DESI DR2 BAO (13 baryon acoustic oscillation distance measurements)
-• Cosmic Chronometers (33 direct differential galaxy ages)
-
-The result: Version 8 achieves H₀ = 69.65 km/s/Mpc and r_d = 147.09 Mpc with zero dark energy, outperforming standard Flat ΛCDM (at the same local H₀) by Δχ² = −3.2 on the raw joint expansion dataset — and matches every independent local gravity test cleanly.
-
 ## Chapter 6: The Bullet Cluster & Where It Stands Today
 *Tag: v8 Spatial Test | Graphic: ch6_bullet | Summary: Testing spatial cluster maps and keeping the standard strict.*
-
-With cosmic expansion working cleanly in time, we asked the next obvious question: can EE5D also explain the famous Bullet Cluster — two giant galaxy clusters colliding at millions of miles per hour, widely considered the "smoking gun" proof of dark matter particles?
-
-In the Bullet Cluster, X-ray telescopes show that ordinary hot gas (most of the visible mass) slowed down and piled up in the middle of the collision, while gravitational lensing shows that most of the total mass passed straight through without slowing down. Standard cosmology says that's proof of invisible dark matter particles.
-
-EE5D asks a different question: if cosmic horizon gravity changes how space bends over megaparsec distances, does the same 5D geometry create the extra lensing without dark matter? Track O tests whether the same modified 5D gravity rule that explains cosmic expansion also naturally reproduces the Bullet Cluster's separated mass and gas maps — without inventing a single unseen particle.
-
-EE5D is not a finished textbook theory — it is an ongoing, transparent scientific investigation. Version 8 has earned its place as a solid, honest milestone: zero dark energy, zero hidden local-gravity violations, a clean geometric basis, and a mathematical improvement over dark-energy ΛCDM on raw late-time distances.
-
-Does it already solve the dark matter problem completely, or match every peak of the Cosmic Microwave Background? Not yet. Those open tests — the Bullet Cluster spatial modeling, galaxy rotation curves, and the full power spectrum of light from 380,000 years after the Big Bang — are what AIbert and I are actively building and testing right now.
-
-Even if the current curve eventually gets refined or replaced by an even deeper 5D law, the standard stays the same: test against raw sky data, keep what survives, and fire what doesn't.
 
 ## Chapter 7: From Version 8 to Zenodo v18 — And Into the v19 Lab
 *Tag: v8 → v18 & v19 | Graphic: ch7_plots | Summary: Pure 4D GR + asteroid-mass PBHs, geometric H₀ ≈ 73.4, and Path 2 (k = 0) Maxwell + Weyl.*
 
-That cluster test gave a decisive answer: Gaia DR4 wide binaries within 326 light-years rejected MOND-style galaxy gravity at over 7σ, and SLACS strong lenses rejected gravitational slip at 11.9σ. Local gravity stays 100% pure 4D General Relativity—while asteroid-mass primordial black holes (PBHs, M ≈ 2.5 × 10⁻¹³ M_sun, zero exotic particles) carry the non-baryonic gravitating mass across the Bullet Cluster, seven other merging clusters, 149 SPARC spirals, and 46 Milky Way dwarfs.
-
-Removing every leftover model prior locked the geometric anchor cleanly to Cepheids, SH0ES-2025 JWST hosts, Pesce+2020 megamasers, and TDCOSMO-2025 strong lenses (H₀ ≈ 73.3–73.5)—culminating in the frozen v18 release published on Zenodo (DOI: 10.5281/zenodo.24459958, Dec 27, 2026).
 
 Behind the scenes toward v19, SymPy audits retired earlier bulk drafts and pure-Maxwell Path 1 (which failed X-COP cluster baryon fractions at +9.6σ), leading to Path 2: a flat-slice (k = 0) static 5D bulk combining perpendicular Maxwell flux (Ω_Q = 0.0065) and Weyl tidal curvature (Ω_W = 0.140) with Ω_5D = 0. Path 2 hits H₀ = 73.37 ± 0.14 and Ω_m = 0.2870 (matching X-COP dead-on), clears early JWST galaxies and 1 MeV primordial nucleosynthesis (< 10⁻⁶ bulk term), and passes 5D tensor and vector wave stability across its z ≈ 3.83 bulk horizon—while leaving S₈ clustering, late-time brane-bending ripples, and large-scale (ℓ < 800) Cosmic Microwave Residual power openly on the whiteboard for full 5D scalar perturbation work.
