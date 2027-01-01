@@ -12,10 +12,12 @@ body{margin:0;padding:0;background:#070b14;color:#f8fafc;font-family:"Segoe UI",
 .ch-btn:hover{background:#111b30}.ch-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{background:#0c223d;color:#7dd3fc;border:1px solid #0284c7;border-radius:5px;padding:2px 7px;font-size:0.72rem;font-weight:600}
 .ch-t{font-size:1.05rem;font-weight:700;color:#fff}.ch-s{font-size:0.85rem;color:#94a3b8;margin-top:3px}.chev{font-size:0.9rem;color:#38bdf8;font-weight:700;flex:none}
-.ch-body{display:none;padding:4px 16px 16px;border-top:1px solid #1e293b;color:#e2e8f0}.ch.open .ch-body{display:block}
-.ch-body p{margin:12px 0 0;font-size:1rem;white-space:pre-line}.gfx{margin:14px 0 4px;background:#070b14;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
-.gfx svg,.gfx img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}.cap{font-size:0.8rem;color:#94a3b8;margin-top:6px}
+.ch-body{display:none;padding:4px 16px 16px;border-top:1px solid #1e293b;color:#e2e8f0}.ch.open .ch-body{display:flow-root}
+.ch-body p{margin:12px 0 0;font-size:1rem;white-space:pre-line}.gfx{margin:14px 0 4px;background:#070b14;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center;clear:both}
+.gfx.inset-l{float:left;margin:12px 20px 10px 0;clear:none}.gfx.inset-r{float:right;margin:12px 0 10px 20px;clear:none}
+.gfx svg,.gfx img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}.gfx.inset-l img,.gfx.inset-r img{width:100%}.cap{font-size:0.8rem;color:#94a3b8;margin-top:6px}
 .plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+@media(max-width:680px){.gfx.inset-l,.gfx.inset-r{float:none;width:100%!important;margin:14px 0 4px}}
 </style></head><body><div class="card"><div class="hdr"><div><div class="ttl">The Story of EE5D</div><div class="sub">Click any chapter to read — edited directly via story.md on GitHub</div></div><div class="ctrls"><button class="btn" id="fMinus">A−</button><button class="btn" id="fPlus">A+</button><button class="btn" id="togAll">Expand All Chapters</button></div></div><div id="list"></div></div>
 <script>
 const IB="./",esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -30,14 +32,21 @@ const SVGS={
  ch6_bullet:`<svg viewBox="0 0 680 112"><rect x="8" y="8" width="664" height="96" rx="8" fill="#09101d" stroke="#1e293b"/><circle cx="170" cy="56" r="30" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="170" cy="56" r="7" fill="#38bdf8"/><circle cx="510" cy="56" r="24" fill="#38bdf8" opacity=".2" stroke="#38bdf8" stroke-dasharray="4 3"/><circle cx="510" cy="56" r="6" fill="#38bdf8"/><ellipse cx="300" cy="56" rx="34" ry="19" fill="#fb923c" opacity=".45" stroke="#fb923c"/><ellipse cx="385" cy="56" rx="26" ry="15" fill="#fb923c" opacity=".45" stroke="#fb923c"/><text x="170" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text><text x="342" y="25" fill="#fdba74" font-size="11" text-anchor="middle">Shocked X-Ray Gas Lags</text><text x="510" y="96" fill="#7dd3fc" font-size="11" text-anchor="middle">Outer Lensing Peak</text></svg><div style="margin-top:8px"><a class="btn" href="https://65ddy4yhwg-creator.github.io/ee5d/bullet.html" target="_blank" rel="noopener">Open Live Bullet Cluster Animation ↗</a></div>`,
  ch7_plots:`<div class="plots"><img src="${IB}fig_v19_20_weyl_maxwell_bounds_zoomed.png" alt="Path 2 bounds"><img src="${IB}fig_v19_11_pbh_asteroid_window.png" alt="Asteroid PBH window"></div><div class="cap">Left: Zoomed Path 2 (Ω_W, Ω_Q) confidence box. Right: Asteroid-mass PBH survival window.</div>`
 };
+function imgMeta(rawAlt){
+  const m=String(rawAlt||"").trim().match(/^(left|right)(?:\s*(\d{2})%?)?(?:\s*\|\s*(.*))?$/i);
+  if(!m)return{cls:"",st:"",cap:String(rawAlt||"").trim()};
+  const side=m[1].toLowerCase()==="left"?" inset-l":" inset-r";
+  const pct=m[2]?Math.min(60,Math.max(20,parseInt(m[2],10))):33;
+  return{cls:side,st:` style="width:${pct}%"`,cap:(m[3]||"").trim()};
+}
 function renderBody(paras){
   return paras.map(p=>{
     const lines=p.split(/\n/),out=[];let buf=[];
     const fl=()=>{if(buf.length){out.push(`<p>${esc(buf.join("\n"))}</p>`);buf=[];}};
     for(const ln of lines){
       const s=ln.trim(),m=s.match(/^!\[([^\]]*)\]\(([^)]+)\)$/),im=s.match(/^<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*\/?>$/i);
-      if(m){fl();const raw=m[2].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);out.push(`<div class="gfx"><img src="${esc(src)}" alt="${esc(m[1])}">${m[1]?`<div class="cap">${esc(m[1])}</div>`:""}</div>`);}
-      else if(im){fl();const raw=im[1].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);const am=s.match(/\balt=["']([^"']*)["']/i),alt=am?am[1].trim():"";out.push(`<div class="gfx"><img src="${esc(src)}" alt="${esc(alt)}">${alt?`<div class="cap">${esc(alt)}</div>`:""}</div>`);}
+      if(m){fl();const raw=m[2].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw),meta=imgMeta(m[1]);out.push(`<div class="gfx${meta.cls}"${meta.st}><img src="${esc(src)}" alt="${esc(meta.cap)}">${meta.cap?`<div class="cap">${esc(meta.cap)}</div>`:""}</div>`);}
+      else if(im){fl();const raw=im[1].trim(),src=/^https?:\/\//i.test(raw)?raw:IB+encodeURI(raw);const am=s.match(/\balt=["']([^"']*)["']/i),meta=imgMeta(am?am[1]:"");out.push(`<div class="gfx${meta.cls}"${meta.st}><img src="${esc(src)}" alt="${esc(meta.cap)}">${meta.cap?`<div class="cap">${esc(meta.cap)}</div>`:""}</div>`);}
       else buf.push(ln);
     }
     fl();return out.join("");
