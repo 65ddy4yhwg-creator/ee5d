@@ -1,5 +1,5 @@
 ## Chapter 1: The Initial Concept of EE5D
-*Tag: The Concept | Graphic: ch1_clock | Summary: Viewing the Universe as an Engineering Problem*
+*Tag: The Concept | | Summary: Viewing the Universe as an Engineering Problem*
 
 I am an engineer who likes solving complex puzzles and mysteries, rather than a cosmologist or astrophysicist.  There are also a few general rules that I have found to be generally applicable during my career; Miller's law of 7±2 where things (e.g. organisations, software, systems)  should be chunked  down to a maximum of 5 to 9 elements to keep them manageable, and the US army's KISS rule (Keep It Simple Stupid) where the simpler something is, the better.  I think that these rules should be applied more widely and are a good philosophy for life in general.
 
