@@ -21,23 +21,23 @@ Once I had the basic picture of an expanding 4D universe sitting inside an expon
 ![left](AIbert_teaching.webp) 
 So we backtracked. We threw out the noisy nearby data and isolated just 77 nearby galaxies whose distances had already been measured directly using pulsing stars called Cepheids. Those 77 Cepheid hosts locked in the true intrinsic brightness of a supernova purely from local geometry, completely independent of any cosmological model. Once that anchor was fixed, we could correct the data for the redshift back into EE5D local time and we moved forward onto 1,580 distant supernovae.  The EE5D geometry matched the expansion curve cleanly.  With the supernova ladder working, I published the first essay and code on CERN's Zenodo archive and obtained a Digital Object Identifier (DOI) to date and timestamp the work.
 
-Big Bang Afterglow
+### Big Bang Afterglow
 
 With the supernova ladder working, I moved on to the earliest light in the universe: the Cosmic Microwave Background (CMB). At first, our numbers missed the exact angle of the ancient sound waves frozen in that afterglow. Adding a small 5D geometric curvature ripple brought the early-universe echo and today's fast expansion rate (~73 km/s/Mpc) into agreement without disturbing the supernova fit.  Curious whether those dense centres pointed directly to supermassive black holes, we cross-checked the galaxy spin numbers against measured black hole masses—and hit an honest dead end. There was no direct correlation. Looking closer, the reason was obvious: standard galaxy maps only zoom in to thousands of light-years, blurring the central black hole together with billions of surrounding stars. That scale puzzle would have to wait for a sharper microscope.
 
-1,732 Data Point Stress Test​
+### 1,732 Data Point Stress Test​
 
 ​Before zooming in on black holes, I wanted to see if all of our large-scale cosmic tests could survive being locked together at the exact same time. We added three more independent benchmarks: ancient galaxy sound-wave rulers (DESI), 32 ancient galaxies acting as cosmic clocks, and 22 surveys measuring how clumpy matter is across space (where standard models predict a clumpier universe than telescopes actually see).  When Bert combined all 1,732 data points into a single simultaneous solve, every dataset locked onto one unified set of numbers and even showed that once the early-universe ruler adjusted naturally, the extra late-time adjustment dial wasn't even needed. Next, we tested those locked-in numbers with zero extra tweaking against seven distant quasars whose light is bent around massive foreground galaxies. EE5D predicted the exact arrival delays of those bent light rays, beating the standard textbook model by a wide margin.
 
-Finding some Extra Time
+### Finding some Extra Time
 
 Pushing even farther back in time across 34 distant quasars and gamma-ray bursts, the model's unstretched Master Clock gave the early universe 530 million years instead of 365 million - offering welcome breathing room for the surprisingly mature early galaxies spotted by the James Webb Space Telescope. Finally, to solve our earlier black hole scale puzzle, we zoomed right into the heart of six supermassive black holes using radio-wave water masers orbiting just light-months away. Right next to the black hole, gravity followed Einstein's standard rules completely, proving that 5D effects emerge across wide galactic scales without disturbing strong gravity near black holes.  By the time all 13 tests were archived across five versions on CERN's Zenodo repository, it felt only right to upgrade my AI assistant's name from Bert to his full title: AIbert.
 
-Reviewing the Results
+### Reviewing the Results
 ​
 Once all 13 tests were archived across five versions on CERN's Zenodo repository—and my AI assistant officially earned his full title, AIbert—we looked closely at the few remaining "not tested yet" question marks on our scorecard. If EE5D was going to stand up as a complete alternative to dark matter and dark energy, it needed to survive three final stress tests at the extremes of time and scale.  First, we put our Master Clock prediction directly to the test against the "impossible" early objects spotted by the James Webb Space Telescope (JWST). Telescopes have found massive, mature galaxies like JADES-GS-z14-0 and giant supermassive black holes like UHZ1 and GHZ9 existing just a few hundred million years after the Big Bang—so early that standard cosmology simply does not leave enough time for them to grow from ordinary stars and black hole seeds. When AIbert ran the numbers across seven of JWST's most extreme Cosmic Dawn discoveries, EE5D's unstretched 5D Master Clock gave the early universe 41% to 45% more real assembly time (422 to 661 million years instead of 291 to 468 million years), giving normal stellar and black hole seeds plenty of breathing room to grow without inventing exotic physics.
 
-CMB Acoustic Ripples
+### CMB Acoustic Ripples
 
 Second, we tackled a classic objection about the Big Bang's afterglow. Earlier versions had matched the primary angular scale of the Cosmic Microwave Background (CMB), but skeptics rightly ask whether a new model still reproduces the entire series of acoustic ripples—all seven compression peaks and troughs—measured by the Planck satellite. Testing EE5D across the full temperature power spectrum confirmed that it preserves the complete seven-peak wave fingerprint alongside the standard model, while still solving the Hubble tension that breaks the standard picture.
 
