@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{background:#070b14;color:#e2e8f0;display:flex;justify-content:center;padding:10px}
-.card{width:100%;max-width:100%;background:#0e1527;border:1px solid #1e293b;border-radius:12px;padding:14px}
+.card{width:100%;max-width:880px;background:#0e1527;border:1px solid #1e293b;border-radius:12px;padding:14px}
 .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .ttl{font-size:15px;font-weight:700;color:#f8fafc}.sub{font-size:12px;color:#94a3b8}
 .ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
@@ -16,7 +16,7 @@ canvas{width:100%;height:auto;display:block;border-radius:8px;background:#070b14
 <button id="btnPlay" class="act">Pause</button><button id="btnReset">Replay</button><button id="btnNow">Go to Current Data</button>
 <input id="scrub" type="range" min="0" max="1000" value="0"><button id="btnMode" class="act">Model: EE5D (PBHs + Gas)</button>
 </div></div><script>
-fetch("./abell2146_data.json").then(r=>r.json()).then(D=>{;const  cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+const D={"z":0.2323,"sep":431.0,"fpbh":85.0,"fgas":15.0,"mtot":1.35,"mbs":2.0,"mus":1.6,"dbs":700.0,"dcf":140.0,"chi2":0.0,"A":[-145.47727321880302,-158.39570521397118],"B":[145.47727321880302,158.3957052141498],"X":[-156.50370773409873,-165.4467767474758],"exp_ks":150.2,"DA_Mpc":721.71}, cv=document.getElementById("cv"), ctx=cv.getContext("2d");
 document.getElementById("hdrTtl").textContent=`Abell 2146 (z = ${D.z}) \u2014 Twin-Shock Cluster Merger`;
 document.getElementById("hdrSub").textContent=`Pure-GR PBHs (~${D.fpbh}%) pass cleanly through; colliding X-ray gas (~${D.fgas}%) drives a Mach ${D.mbs} Bow Shock & Mach ${D.mus} Upstream Shock`;
 document.getElementById("hdrTag").textContent=`EE5D v19 (Path 2 k=0 Maxwell+Weyl | King+16 / Chandra ${D.exp_ks} ks)`;
@@ -36,15 +36,15 @@ function render(){
   ctx.clearRect(0,0,cv.width,cv.height); ctx.strokeStyle="#131c31"; ctx.lineWidth=1;
   for(let x=0;x<cv.width;x+=43){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
   for(let y=0;y<cv.height;y+=43){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
-  const p=tProg, pHit=0.44;
+  const p=tProg, pHit=0.50;
   let sA, sB, hx, hy, plume=0, gBx, gBy;
   if(p<pHit){
-    const u=p/pHit; sA=215*(1-u); sB=-215*(1-u);
+    const u=p/pHit; sA=155*(1-u); sB=-155*(1-u);
     hx=CX+sA*UX; hy=CY+sA*UY; gBx=CX+sB*UX; gBy=CY+sB*UY;
   } else {
-    const f=(p-pHit)/(1-pHit), ef=easeOut(f); plume=Math.pow(f,0.85);
-    sA=-DF*f; sB=DF*f;
-    hx=CX+(PA.x-CX)*ef - UX*16*ef; hy=CY+(PA.y-CY)*ef - UY*16*ef;
+    const f=(p-pHit)/(1-pHit), efP=1-Math.pow(1-f,1.56), efG=1-Math.pow(1-f,1.25); plume=Math.pow(f,0.85);
+    sA=-DF*efP; sB=DF*efP;
+    hx=CX+(PA.x-CX)*efG - UX*16*efG; hy=CY+(PA.y-CY)*efG - UY*16*efG;
     gBx=hx+UX*50*plume; gBy=hy+UY*50*plume;
   }
   const xA=CX+sA*UX, yA=CY+sA*UY, xB=CX+sB*UX, yB=CY+sB*UY;
@@ -110,4 +110,4 @@ btnReset.onclick=()=>{tProg=0;playing=true;btnPlay.textContent="Pause";btnPlay.c
 btnNow.onclick=()=>{tProg=1;playing=false;scrub.value=1000;btnPlay.textContent="Play";btnPlay.className="";btnNow.className="act";};
 scrub.oninput=()=>{tProg=scrub.value/1000;playing=false;btnPlay.textContent="Play";btnPlay.className="";btnNow.className=(tProg>0.99?"act":"");};
 btnMode.onclick=()=>{baryOnly=!baryOnly;btnMode.textContent=baryOnly?"Model: Baryons Only (No PBHs)":"Model: EE5D (PBHs + Gas)";btnMode.className=baryOnly?"warn":"act";};
-requestAnimationFrame(tick);});</script></body></html>
+requestAnimationFrame(tick);</script></body></html>
