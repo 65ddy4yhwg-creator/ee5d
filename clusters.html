@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#070b14;color:#f1f5f9;font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:100%;margin:0 auto;padding:0}
+.card{background:#0d1424;border:1px solid #24324a;border-radius:12px;padding:16px 18px}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ttl{font-size:19px;font-weight:700;color:#fff}.sub{font-size:13px;color:#94a3b8;margin-top:2px}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:14px}
+.gbox{background:#09101d;border:1px solid #1e293b;border-radius:10px;padding:12px 14px}
+.gttl{font-size:13.5px;font-weight:700;color:#7dd3fc;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.03em}
+.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:#cbd5e1}
+.glist li{display:flex;align-items:flex-start;gap:9px}
+.sym{flex:none;width:18px;text-align:center;font-weight:700;line-height:1.4}
+.sym.star{color:#38bdf8;font-size:15px}.sym.dots{color:#38bdf8;font-size:14px}.sym.gas{color:#fb923c;font-size:14px}
+.sym.tag{width:auto;background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:600;margin-top:2px}
+.sym.now{background:#0f291e;color:#86efac;border-color:#22c55e}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#111b30;border:1px solid #24324a;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.sel-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1;min-width:240px}
+.sel-lbl{font-size:13.5px;font-weight:700;color:#fff}
+select{flex:1;min-width:220px;max-width:460px;background:#070b14;color:#f8fafc;border:1px solid #38bdf8;border-radius:7px;padding:7px 11px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.navs{display:flex;gap:7px;align-items:center}
+.btn{background:#162238;color:#e2e8f0;border:1px solid #334155;border-radius:7px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:#1e293b;border-color:#38bdf8;color:#fff}
+.frame-box{background:#070b14;border:1px solid #1e293b;border-radius:10px;overflow:hidden}
+iframe{width:100%;height:635px;border:0;display:block}
+</style></head><body><div class="wrap"><div class="card">
+<div class="hdr"><div><div class="ttl">Galaxy Cluster Collisions — EE5D Interactive Viewer</div>
+<div class="sub">Choose any observed cluster collision below to compare EE5D's PBH + gas model against X-ray and lensing data</div></div></div>
+<div class="guides">
+  <div class="gbox"><div class="gttl">What You Are Seeing</div><ul class="glist">
+    <li><span class="sym star">★</span><span><strong>Blue Star:</strong> The main galaxy (with its central black hole and surrounding normal stars), tracking with the main mass peak.</span></li>
+    <li><span class="sym dots">●</span><span><strong>Blue Dots &amp; Dashed Rings:</strong> EE5D's modeled <strong>PBH "shepherds"</strong> (~84–90% primordial black hole matter) accompanying each galaxy—compact enough to pass straight through without colliding.</span></li>
+    <li><span class="sym gas">●</span><span><strong>Yellow, Orange &amp; Red Clouds:</strong> <strong>Visible hot gas</strong> detected directly by X-ray telescopes (~9–16% normal gas) that crashes together, heats into shocks, and lags behind.</span></li>
+  </ul></div>
+  <div class="gbox"><div class="gttl">Build-Up vs. What We See Now</div><ul class="glist">
+    <li><span class="sym tag">Build-Up</span><span><strong>While the animation plays:</strong> A simplified visual reconstruction of how the two clusters approached, passed through each other, and shocked the gas.</span></li>
+    <li><span class="sym tag now">Now (Data)</span><span><strong>At the end / "Go to Current Data":</strong> Matches the actual published telescope snapshot (galaxy positions, lensing peaks, and X-ray shock locations).</span></li>
+  </ul></div>
+</div>
+<div class="bar">
+  <div class="sel-wrap"><label class="sel-lbl" for="sel">Select Merger:</label><select id="sel"></select></div>
+  <div class="navs"><button class="btn" id="prevBtn">◀ Prev</button><button class="btn" id="nextBtn">Next ▶</button><a class="btn" id="openBtn" target="_blank" rel="noopener">Open Full Tab ↗</a></div>
+</div>
+<div class="frame-box"><iframe id="viewer" title="Cluster Merger Animation"></iframe></div>
+</div></div>
+<script>
+// To add a future cluster animation, upload its .html file to GitHub and add one line here:
+const CLUSTERS = [
+  { name: "Bullet Cluster (1E 0657−558, z = 0.2965)", file: "bullet.html" },
+  { name: "Abell 2146 — Twin-Shock Merger (z = 0.2323)", file: "abell2146.html" },
+  { name: "Abell 520 — \"Train Wreck\" 6-Knot Merger (z = 0.199)", file: "abell520.html" },
+  { name: "Baby Bullet (MACS J0025.4−1222, z = 0.5857)", file: "baby_bullet.html" },
+  { name: "El Gordo (ACT-CL J0102−4915, z = 0.8701)", file: "el_gordo.html" },
+  { name: "Musket Ball Cluster (DLSCL J0916.2+2951, z = 0.5324)", file: "musket.html" },
+  { name: "Pandora's Cluster (Abell 2744, z = 0.308)", file: "pandora.html" },
+  { name: "Sausage Cluster (CIZA J2242.8+5301, z = 0.1881)", file: "sausage.html" }
+];
+const sel = document.getElementById("sel"), fr = document.getElementById("viewer"), openBtn = document.getElementById("openBtn");
+sel.innerHTML = CLUSTERS.map((c, i) => `<option value="${i}">${c.name}</option>`).join("");
+let idx = 0;
+function loadCluster(i){
+  idx = (i + CLUSTERS.length) % CLUSTERS.length;
+  sel.value = idx;
+  const url = "./" + CLUSTERS[idx].file;
+  fr.src = url;
+  openBtn.href = url;
+}
+function fitFrame(){
+  try {
+    const h = fr.contentDocument && fr.contentDocument.documentElement && fr.contentDocument.documentElement.scrollHeight;
+    if(h && h > 300) fr.style.height = (h + 6) + "px";
+  } catch(e) {}
+}
+fr.onload = fitFrame;
+window.addEventListener("resize", fitFrame);
+sel.onchange = () => loadCluster(parseInt(sel.value, 10));
+document.getElementById("prevBtn").onclick = () => loadCluster(idx - 1);
+document.getElementById("nextBtn").onclick = () => loadCluster(idx + 1);
+loadCluster(0);
+</script></body></html>
