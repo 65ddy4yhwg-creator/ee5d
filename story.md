@@ -79,7 +79,7 @@ With that result firmly backed up by unadjusted equations, Bart was officially p
 
 I published Version 9 on CERN's Zenodo archive and only belatedly audited the code underneath it—mea culpa. As soon as I spotted AIbert's handiwork, I immediately posted a public "health warning" notice on Zenodo to flag the issue for anyone reading it.
 
-![right](AIbert_health_warning.webp
+![right](AIbert_health_warning.webp)
 Fixing Version 9 meant stripping out every single "AIbert help factor" and ensuring the unified script pulls raw measurements directly from public datasets—like Pantheon+SH0ES—with zero hidden adjustments. Surprisingly, once all the spurious data and convenience tweaks were ripped out, the shifts were only minor. The core geometry of EE5D held together on its own.
 
 ​Even better, stripping away those extra adjustments revealed just how economical the underlying geometry actually is. A pure exponential expansion function—paired with a Randall–Sundrum-style leakage of gravity into the fifth dimension—worked remarkably well across the board. By the time the dust settled, the entire cosmic framework came down to just three core parameters: the single Hubble expansion constant, the shape of the fifth-dimensional gravitational leakage, and the epoch when photons first emerged in the early universe.
