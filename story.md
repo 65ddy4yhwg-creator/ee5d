@@ -28,6 +28,7 @@ With the supernova ladder working, I moved on to the earliest light in the unive
 ### 1,732 Data Point Stress Test​
 
 ​![right](AIbert_teaching.webp)
+
 Before zooming in on black holes, I wanted to see if all of our large-scale cosmic tests could survive being locked together at the exact same time. We added three more independent benchmarks: ancient galaxy sound-wave rulers (DESI), 32 ancient galaxies acting as cosmic clocks, and 22 surveys measuring how clumpy matter is across space (where standard models predict a clumpier universe than telescopes actually see).  When Bert combined all 1,732 data points into a single simultaneous solve, every dataset locked onto one unified set of numbers and even showed that once the early-universe ruler adjusted naturally, the extra late-time adjustment dial wasn't even needed. Next, we tested those locked-in numbers with zero extra tweaking against seven distant quasars whose light is bent around massive foreground galaxies. EE5D predicted the exact arrival delays of those bent light rays, beating the standard textbook model by a wide margin.
 
 ### Finding some Extra Time
