@@ -89,13 +89,10 @@ With a clean, audited, and genuinely standalone script finally running, I re-exe
 
 Looking back across the whole journey, Version 10 brings EE5D down to a remarkably simple engineering baseline: using just three parameters—the single Hubble expansion constant, the shape of fifth-dimensional gravitational leakage, and the early photon emergence epoch—a single pure exponential geometry reconciles the conflicting local and early-universe expansion measurements, preserves the full seven-peak Big Bang afterglow fingerprint, and gives early JWST galaxies over 40% more real time to form without invoking inflation, dark matter, or dark energy. At the same time, the journey reinforced a vital lesson in working alongside AI: models are only as honest as the verification pipeline underneath them. By locking every global test to raw public datasets inside a standalone, audited Python script—and openly flagging where simplified local galaxy and cluster models still need deeper physics—Version 10 stands as a transparent, reproducible benchmark ready for anyone to test, challenge, and build upon.
 
-## Optimizing the development pipeline​
+## Chapter 5:  Optimizing the development pipeline
+*Tag: Better Tools | | Summary: A workman is only as good as his tools.*​
 
-​The first step was to ditch the iPad/PC hybrid approach and move to an integrated desktop system using Google AI studio and colab.   That cut down on my step count as I no longer had to walk between rooms, but was much more efficient overall.  Having made that move and setup the new system, the work progressed rapidly, so I moved on to running extensive tests on the model.
-
-## Blind  Testing
-
-​For V12 of EE5D, extensive testing was used with all parameters frozen, using data that had never been used before.  Fortunately, in cosmology, there are always new sets of data that are released periodically, so models can be tested, refined, and re-tested against new, unseen data.
+​![left](AIbert_new_technology.webp)The first step was to ditch the iPad/PC hybrid approach and move to an integrated desktop system using Google AI studio and colab.   That cut down on my step count as I no longer had to walk between rooms, but was much more efficient overall.  Having made that move and setup the new system, the work progressed rapidly, so I moved on to running extensive tests on the model.  For V12 of EE5D, extensive testing was used with all parameters frozen, using data that had never been used before.  Fortunately, in cosmology, there are always new sets of data that are released periodically, so models can be tested, refined, and re-tested against new, unseen data.
 
 ## A Brief Detour through ΛCDM
 
@@ -143,9 +140,6 @@ all with no exotic dark matter.
 
 V18 was released 27th December 2026 and will continue to be tested, revised and refined as more data becomes available
 
-
-## Chapter 5: AIbert Gets Rehired — Starting Fresh with Version 7
-*Tag: v7–v8 | | Summary: Locking onto pure 4D GR and pure raw geometric distance anchors.*
 
 ## Chapter 6: The Bullet Cluster & Where It Stands Today
 *Tag: v8 Spatial Test | | Summary: Testing spatial cluster maps and keeping the standard strict.*
