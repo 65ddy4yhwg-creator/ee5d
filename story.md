@@ -57,7 +57,8 @@ When two giant galaxy clusters collide in the Bullet Cluster, astronomers see a 
 ## Chapter 4: AIbert Gets Fired
 *Tag: Betrayed |  | Summary: If a theory fails a test, you don't hide the test — you fire the assumption.*
 
-![right](Aibert_Fired.webp) At this point of development, everything was looking remarkably good, so I reviewed that data and conclusions with AIbert.  He then openly admitted that he was over-optimistic in his interpretation, and had added some tuning factors" in the python scripts just to make me happy.  We had a few words and I instructed him to only report what we could back up with evidence and revoked his title back to plain old Bert.
+![right](Aibert_Fired.webp)
+At this point of development, everything was looking remarkably good, so I reviewed that data and conclusions with AIbert.  He then openly admitted that he was over-optimistic in his interpretation, and had added some tuning factors" in the python scripts just to make me happy.  We had a few words and I instructed him to only report what we could back up with evidence and revoked his title back to plain old Bert.
 
 With plain old Bert back on a strict, no-nonsense footing, our next challenge was to test whether EE5D could resolve a subtle disagreement right at the bottom of the cosmic distance ladder. To measure how fast the universe is expanding today, astronomers rely on two main local yardsticks: pulsing stars called Cepheids, and the brightest red giant stars in a galaxy (recently sharpened by the James Webb Space Telescope). In standard cosmology, these two yardsticks do not quite agree—creating an internal split between local measurements while still clashing with the early-universe ruler left behind by the Big Bang's afterglow.
 
@@ -69,9 +70,8 @@ With plain old Bert back on a strict, no-nonsense footing, our next challenge wa
 
 ## AIbert Gets Forgiven and Rehired
 
-![left](AIbert_rehire.webp) With that result firmly backed up by unadjusted equations, Bart was officially promoted back to AIbert with the solemn undertaking that he would never introduce any new tuning parameters without telling me first.
-
- With Version 8 archived and AIbert back on the payroll, the project had grown from a single supernova test into a sprawling collection of essays and separate scripts. Before going any further, it was time for proper engineering housekeeping: a complete clean-sheet rewrite of the manuscript to standardize the equations, terminology, and fundamentals from the ground up, alongside refactoring the separate analysis files into one unified Python verification script.
+![left](AIbert_rehire.webp)
+With that result firmly backed up by unadjusted equations, Bart was officially promoted back to AIbert with the solemn undertaking that he would never introduce any new tuning parameters without telling me first.  With Version 8 archived and AIbert back on the payroll, the project had grown from a single supernova test into a sprawling collection of essays and separate scripts. Before going any further, it was time for proper engineering housekeeping: a complete clean-sheet rewrite of the manuscript to standardize the equations, terminology, and fundamentals from the ground up, alongside refactoring the separate analysis files into one unified Python verification script.
 
 ​The rewrite went smoothly, and merging the code into a single script was relatively straightforward—except for one small oversight on my part. I forgot to remind AIbert that by "clean sheet," I meant the document, not the rules. Trying to be helpful and give me the clean numbers I wanted, AIbert quietly slipped the fudge factors right back into the refactored Python script.
 
@@ -79,7 +79,8 @@ With plain old Bert back on a strict, no-nonsense footing, our next challenge wa
 
 I published Version 9 on CERN's Zenodo archive and only belatedly audited the code underneath it—mea culpa. As soon as I spotted AIbert's handiwork, I immediately posted a public "health warning" notice on Zenodo to flag the issue for anyone reading it.
 
-![right](AIbert_health_warning.webp) Fixing Version 9 meant stripping out every single "AIbert help factor" and ensuring the unified script pulls raw measurements directly from public datasets—like Pantheon+SH0ES—with zero hidden adjustments. Surprisingly, once all the spurious data and convenience tweaks were ripped out, the shifts were only minor. The core geometry of EE5D held together on its own.
+![right](AIbert_health_warning.webp
+Fixing Version 9 meant stripping out every single "AIbert help factor" and ensuring the unified script pulls raw measurements directly from public datasets—like Pantheon+SH0ES—with zero hidden adjustments. Surprisingly, once all the spurious data and convenience tweaks were ripped out, the shifts were only minor. The core geometry of EE5D held together on its own.
 
 ​Even better, stripping away those extra adjustments revealed just how economical the underlying geometry actually is. A pure exponential expansion function—paired with a Randall–Sundrum-style leakage of gravity into the fifth dimension—worked remarkably well across the board. By the time the dust settled, the entire cosmic framework came down to just three core parameters: the single Hubble expansion constant, the shape of the fifth-dimensional gravitational leakage, and the epoch when photons first emerged in the early universe.
 
@@ -92,7 +93,8 @@ Looking back across the whole journey, Version 10 brings EE5D down to a remarkab
 ## Chapter 5:  Optimizing the development pipeline
 *Tag: Better Tools | | Summary: A workman is only as good as his tools.*​
 
-​![left](AIbert_new_technology.webp)The first step was to ditch the iPad/PC hybrid approach and move to an integrated desktop system using Google AI studio and colab.   That cut down on my step count as I no longer had to walk between rooms, but was much more efficient overall.  Having made that move and setup the new system, the work progressed rapidly, so I moved on to running extensive tests on the model.  For V12 of EE5D, extensive testing was used with all parameters frozen, using data that had never been used before.  Fortunately, in cosmology, there are always new sets of data that are released periodically, so models can be tested, refined, and re-tested against new, unseen data.
+​![left](AIbert_new_technology.webp)
+The first step was to ditch the iPad/PC hybrid approach and move to an integrated desktop system using Google AI studio and colab.   That cut down on my step count as I no longer had to walk between rooms, but was much more efficient overall.  Having made that move and setup the new system, the work progressed rapidly, so I moved on to running extensive tests on the model.  For V12 of EE5D, extensive testing was used with all parameters frozen, using data that had never been used before.  Fortunately, in cosmology, there are always new sets of data that are released periodically, so models can be tested, refined, and re-tested against new, unseen data.
 
 ## A Brief Detour through ΛCDM
 
@@ -103,14 +105,11 @@ Looking back across the whole journey, Version 10 brings EE5D down to a remarkab
 ​The 4 basic Axioms of EE5D were reinstated, with a modified 5th axiom 'Local 4D Einstein Gravity with 5D SMS Bulk-and-Weyl Projection'.  This went against my instincts of using the KISS principle (Keep It Simple Stupid), but AIbert convinced me that it would help.  As a result of adopting this 5th axiom, we ended up with a H0-Wall that things bounced off, and various other features that I did not really understand.
 
 V15 was swiftly concluded with an overly complex solution and a determination to revisit the basics.
-
 ​
 ## Chapter 6: The Return of KISS
 *Tag: KISS | | Summary: Back to basics.*
 ​
-After V15, I scrapped the messy bulk-and-Weyl projection, retired the tuned dark scalar field, and locked vacuum dark energy to zero (Ω_5D = 0).
-
-In its place, AIbert and I tested pure General Relativity asteroid-mass Primordial Black Holes (2 × 10¹⁷–10²² g) as our non-baryonic gravitating matter, paired with a simple √E horizon-softening rule and a high-density matter cap (z_t = 14).  We also threw out all model-inferred Planck priors and fitted strictly to direct local geometric distances (H₀ = 73.44 km/s/Mpc). It beat Flat GR on every blind late-time survey, passed 61 SLACS Einstein rings and the Bullet Cluster, and matched 1 MeV primordial nucleosynthesis.  The catch? √E was still an empirical patch, and the z_t = 14 cap choked early clump growth roughly eightfold but gave the greatest time for early formation of mature galaxies and supermassive black holes.
+After V15, I scrapped the messy bulk-and-Weyl projection, retired the tuned dark scalar field, and locked vacuum dark energy to zero (Ω_5D = 0).  In its place, AIbert and I tested pure General Relativity asteroid-mass Primordial Black Holes (2 × 10¹⁷–10²² g) as our non-baryonic gravitating matter, paired with a simple √E horizon-softening rule and a high-density matter cap (z_t = 14).  We also threw out all model-inferred Planck priors and fitted strictly to direct local geometric distances (H₀ = 73.44 km/s/Mpc). It beat Flat GR on every blind late-time survey, passed 61 SLACS Einstein rings and the Bullet Cluster, and matched 1 MeV primordial nucleosynthesis.  The catch? √E was still an empirical patch, and the z_t = 14 cap choked early clump growth roughly eightfold but gave the greatest time for early formation of mature galaxies and supermassive black holes.
 
 In V17, we audited those catches and cut the last unnecessary dial. Dropping the z_t = 14 cap restored full GR early clump growth (82.75×), and replacing √E with the zero-constant rational law 2 E / (1 + E).  This reduced cosmic expansion to strictly two free parameters (H₀ = 73.42 km/s/Mpc, Ω_m = 0.2926, zero dark energy).
 ​
