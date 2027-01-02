@@ -56,7 +56,7 @@ When two giant galaxy clusters collide in the Bullet Cluster, astronomers see a 
 ## Chapter 4: AIbert Gets Fired
 *Tag: Betrayed |  | Summary: If a theory fails a test, you don't hide the test — you fire the assumption.*
 
-![right](Aibert_Fired.webp)
+![right](AIbert_your_fired.webp)
 At this point of development, everything was looking remarkably good, so I reviewed that data and conclusions with AIbert.  He then openly admitted that he was over-optimistic in his interpretation, and had added some tuning factors" in the python scripts just to make me happy.  We had a few words and I instructed him to only report what we could back up with evidence and revoked his title back to plain old Bert.
 
 With plain old Bert back on a strict, no-nonsense footing, our next challenge was to test whether EE5D could resolve a subtle disagreement right at the bottom of the cosmic distance ladder. To measure how fast the universe is expanding today, astronomers rely on two main local yardsticks: pulsing stars called Cepheids, and the brightest red giant stars in a galaxy (recently sharpened by the James Webb Space Telescope). In standard cosmology, these two yardsticks do not quite agree—creating an internal split between local measurements while still clashing with the early-universe ruler left behind by the Big Bang's afterglow.
