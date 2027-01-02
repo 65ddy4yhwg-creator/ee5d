@@ -25,9 +25,8 @@ So we backtracked. We threw out the noisy nearby data and isolated just 77 nearb
 
 With the supernova ladder working, I moved on to the earliest light in the universe: the Cosmic Microwave Background (CMB). At first, our numbers missed the exact angle of the ancient sound waves frozen in that afterglow. Adding a small 5D geometric curvature ripple brought the early-universe echo and today's fast expansion rate (~73 km/s/Mpc) into agreement without disturbing the supernova fit.  Curious whether those dense centres pointed directly to supermassive black holes, we cross-checked the galaxy spin numbers against measured black hole masses—and hit an honest dead end. There was no direct correlation. Looking closer, the reason was obvious: standard galaxy maps only zoom in to thousands of light-years, blurring the central black hole together with billions of surrounding stars. That scale puzzle would have to wait for a sharper microscope.
 
-### 1,732 Data Point Stress Test​
-
-​![right](AIbert_teaching.webp)
+### 1,732 Data Point Stress Test
+![right](AIbert_teaching)
 Before zooming in on black holes, I wanted to see if all of our large-scale cosmic tests could survive being locked together at the exact same time. We added three more independent benchmarks: ancient galaxy sound-wave rulers (DESI), 32 ancient galaxies acting as cosmic clocks, and 22 surveys measuring how clumpy matter is across space (where standard models predict a clumpier universe than telescopes actually see).  When Bert combined all 1,732 data points into a single simultaneous solve, every dataset locked onto one unified set of numbers and even showed that once the early-universe ruler adjusted naturally, the extra late-time adjustment dial wasn't even needed. Next, we tested those locked-in numbers with zero extra tweaking against seven distant quasars whose light is bent around massive foreground galaxies. EE5D predicted the exact arrival delays of those bent light rays, beating the standard textbook model by a wide margin.
 
 ### Finding some Extra Time
