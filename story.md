@@ -40,6 +40,7 @@ Once all 13 tests were archived across five versions on CERN's Zenodo repository
 ## Chapter 3: The CMB and Bullet Cluster
 *Tag: Expanding the Scope | | Summary: Peering into the Darkness.*
 
+![left](AIbert_cannon.webp)
 We then tackled a classic objection about the Big Bang's afterglow. Earlier versions had matched the primary angular scale of the Cosmic Microwave Background (CMB), but sceptics rightly ask whether a new model still reproduces the entire series of acoustic ripples—all seven compression peaks and troughs—measured by the Planck satellite. Testing EE5D across the full temperature power spectrum confirmed that it preserves the complete seven-peak wave fingerprint alongside the standard model, while still solving the Hubble tension that breaks the standard picture.
 
 ### Completing the Benchmark Tests
