@@ -102,25 +102,19 @@ Looking back across the whole journey, Version 10 brings EE5D down to a remarkab
 
 ​The 4 basic Axioms of EE5D were reinstated, with a modified 5th axiom 'Local 4D Einstein Gravity with 5D SMS Bulk-and-Weyl Projection'.  This went against my instincts of using the KISS principle (Keep It Simple Stupid), but AIbert convinced me that it would help.  As a result of adopting this 5th axiom, we ended up with a H0-Wall that things bounced off, and various other features that I did not really understand.
 
-## V15 was swiftly concluded with an overly complex solution and a determination to revisit the basics.
+V15 was swiftly concluded with an overly complex solution and a determination to revisit the basics.
 
-​## V16 — Stripping Back to KISS
+​
+## Chapter 6: The Return of KISS
+*Tag: KISS | | Summary: Back to basics.*
 ​
 After V15, I scrapped the messy bulk-and-Weyl projection, retired the tuned dark scalar field, and locked vacuum dark energy to zero (Ω_5D = 0).
 
-In its place, AIbert and I tested pure General Relativity asteroid-mass Primordial Black Holes (2 × 10¹⁷–10²² g) as our non-baryonic gravitating matter, paired with a simple √E horizon-softening rule and a high-density matter cap (z_t = 14).
-​
-We also threw out all model-inferred Planck priors and fitted strictly to direct local geometric distances (H₀ = 73.44 km/s/Mpc). It beat Flat GR on every blind late-time survey, passed 61 SLACS Einstein rings and the Bullet Cluster, and matched 1 MeV primordial nucleosynthesis.
+In its place, AIbert and I tested pure General Relativity asteroid-mass Primordial Black Holes (2 × 10¹⁷–10²² g) as our non-baryonic gravitating matter, paired with a simple √E horizon-softening rule and a high-density matter cap (z_t = 14).  We also threw out all model-inferred Planck priors and fitted strictly to direct local geometric distances (H₀ = 73.44 km/s/Mpc). It beat Flat GR on every blind late-time survey, passed 61 SLACS Einstein rings and the Bullet Cluster, and matched 1 MeV primordial nucleosynthesis.  The catch? √E was still an empirical patch, and the z_t = 14 cap choked early clump growth roughly eightfold but gave the greatest time for early formation of mature galaxies and supermassive black holes.
 
-The catch? √E was still an empirical patch, and the z_t = 14 cap choked early clump growth roughly eightfold but gave the greatest time for early formation of mature galaxies and supermassive black holes.
-
-## V17 — Two Parameters and Horizon Thermodynamics
-​
 In V17, we audited those catches and cut the last unnecessary dial. Dropping the z_t = 14 cap restored full GR early clump growth (82.75×), and replacing √E with the zero-constant rational law 2 E / (1 + E).  This reduced cosmic expansion to strictly two free parameters (H₀ = 73.42 km/s/Mpc, Ω_m = 0.2926, zero dark energy).
 ​
-We grounded 2 E / (1 + E) in 5D horizon thermodynamics (4D area minus 5D volume), ruled out local single-field 5D actions with SymPy (and explicitly excluded non-local gravity).
-
-We closed the early JWST black-hole puzzle using a  probability density function with a e⁺e⁻-epoch heavy-seed PBH tail (10⁴–10⁵ M_sun).
+We grounded 2 E / (1 + E) in 5D horizon thermodynamics (4D area minus 5D volume), ruled out local single-field 5D actions with SymPy (and explicitly excluded non-local gravity) and closed the early JWST black-hole puzzle using a  probability density function with a e⁺e⁻-epoch heavy-seed PBH tail (10⁴–10⁵ M_sun).
 
 Checks across 149 SPARC galaxies and 46 Gaia DR3 Milky Way dwarfs confirmed ordinary supernova feedback and tidal stripping handled dwarf-galaxy cores cleanly.
 
@@ -140,12 +134,7 @@ all with no exotic dark matter.
 
 V18 was released 27th December 2026 and will continue to be tested, revised and refined as more data becomes available
 
-
-## Chapter 6: The Bullet Cluster & Where It Stands Today
-*Tag: v8 Spatial Test | | Summary: Testing spatial cluster maps and keeping the standard strict.*
-
-## Chapter 7: From Version 8 to Zenodo v18 — And Into the v19 Lab
-*Tag: v8 → v18 & v19 | | Summary: Pure 4D GR + asteroid-mass PBHs, geometric H₀ ≈ 73.4, and Path 2 (k = 0) Maxwell + Weyl.*
-
+## Chapter 7: Back into the Lab
+*Tag: All New V19 | | Summary: The start of V19.*
 
 Behind the scenes toward v19, SymPy audits retired earlier bulk drafts and pure-Maxwell Path 1 (which failed X-COP cluster baryon fractions at +9.6σ), leading to Path 2: a flat-slice (k = 0) static 5D bulk combining perpendicular Maxwell flux (Ω_Q = 0.0065) and Weyl tidal curvature (Ω_W = 0.140) with Ω_5D = 0. Path 2 hits H₀ = 73.37 ± 0.14 and Ω_m = 0.2870 (matching X-COP dead-on), clears early JWST galaxies and 1 MeV primordial nucleosynthesis (< 10⁻⁶ bulk term), and passes 5D tensor and vector wave stability across its z ≈ 3.83 bulk horizon—while leaving S₈ clustering, late-time brane-bending ripples, and large-scale (ℓ < 800) Cosmic Microwave Residual power openly on the whiteboard for full 5D scalar perturbation work.
