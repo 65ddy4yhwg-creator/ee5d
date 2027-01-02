@@ -115,8 +115,6 @@ We grounded 2 E / (1 + E) in 5D horizon thermodynamics (4D area minus 5D volume)
 
 Checks across 149 SPARC galaxies and 46 Gaia DR3 Milky Way dwarfs confirmed ordinary supernova feedback and tidal stripping handled dwarf-galaxy cores cleanly.
 
-### V18 — The Unified Stress Test 
-
 Version 18 pulled everything together with a standalone suite of 19 verification scripts.  Along the way, SymPy proved that no static 5D bulk metric can produce 2 E / (1 + E) horizon softening.  I accepted this as a purely macroscopic 5D horizon thermodynamics law with no fundamental physics derivation.  A skewed lognormal PBH spectrum fixed the early-light μ-distortion failure of Gaussian peaks while clearing NANOGrav, LISA, and LVK limits.
 
 With zero re-tuning, V18:
