@@ -60,7 +60,7 @@ At this point of development, everything was looking remarkably good, so I revie
 
 With plain old Bert back on a strict, no-nonsense footing, our next challenge was to test whether EE5D could resolve a subtle disagreement right at the bottom of the cosmic distance ladder. To measure how fast the universe is expanding today, astronomers rely on two main local yardsticks: pulsing stars called Cepheids, and the brightest red giant stars in a galaxy (recently sharpened by the James Webb Space Telescope). In standard cosmology, these two yardsticks do not quite agree—creating an internal split between local measurements while still clashing with the early-universe ruler left behind by the Big Bang's afterglow.
 
-​### Unified Data Test
+### Unified Data Test
 
 ​We put both local yardsticks into a single combined test alongside distant supernovae and ancient galaxy sound-wave rulers, with strict rules against adding any extra adjustment dials or touching standard early-universe physics. Because EE5D treats local time—scaled by the speed of light—as expanding at the exact same rate as the other dimensions, the entire geometry is governed by a single Hubble parameter (H0). That unified symmetry brought the Cepheid and JWST red-giant calibrations into a single joint fit without forcing one local measurement to win over the other.
 
